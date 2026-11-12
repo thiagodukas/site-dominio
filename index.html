@@ -351,9 +351,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .vt-garantia strong{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--amarelo);color:var(--carbono);font-weight:800;font-size:1.2rem}
 .vt-garantia p{font-size:.9rem;color:var(--nevoa)}
 .vt-garantia p b{color:var(--led)}
-.interno{padding:11px 14px;border:1px dashed var(--linha);font-size:.78rem;color:var(--nevoa)}
-.interno summary{cursor:pointer;font-family:var(--f-mono);color:var(--amarelo)}
-.interno pre{margin:10px 0 0;font-family:var(--f-mono);font-size:.72rem;line-height:1.5;white-space:pre-wrap;word-break:break-word}
 
 /* quem */
 .quem{padding-block:var(--sec)}
@@ -1211,7 +1208,6 @@ function render(foco){
       + '<ul class="porque"><li><span>' + rec.why[0] + '</span></li><li><span>' + rec.why[1] + '</span></li></ul>'
       + cta
       + '<button type="button" class="refazer" id="q-refazer">Refazer o diagnóstico</button>'
-      + '<details class="interno"><summary>Prévia interna: dados que vão pro n8n</summary><pre>' + esc(JSON.stringify(payload(rec), null, 2)) + '</pre></details>'
       + '</div>';
     $("q-refazer").onclick = function(){ answers = {}; currentId = "momento"; finished = false; try { localStorage.removeItem("dominio-quiz-v2"); } catch(e) {} render(true); };
     if (foco) { var r = passos.querySelector(".laudo-prod"); if (r) r.focus({preventScroll:true}); naTela(); }
