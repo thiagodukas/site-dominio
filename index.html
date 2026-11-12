@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Diagnóstico Domínio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&text=50%2FANTESHOJ&display=swap">
+<style>
+/* layout: o estúdio aceso — faixas de largura total como vagas marcadas no piso: preto verniz (dor, história, prova), amarelo de piso (a virada) e branco-LED (o método); títulos em blocos ajustados à largura da coluna; objetos-chave com cantoneiras amarelas de vaga */
+:root{
+  --tinta:#070708;
+  --piso:#0f0f11;
+  --painel:#17171a;
+  --painel-2:#232327;
+  --led:#f3f5f7;
+  --nevoa:#a4a7ae;
+  --linha:rgba(243,245,247,.13);
+  --amarelo:#ffc804;
+  --laranja:#fe9e04;
+  --amarelo-claro:#ffe760;
+  --carbono:#131006;
+  --fita:#e9dcb4;
+  --tinta-fita:#2b2618;
+  --papel:#eef0f2;
+  --grafite:#0c0c0e;
+  --chumbo:#4d5058;
+  --linha-papel:rgba(12,12,14,.16);
+  --ok:#5fe090;
+  --erro:#ff7466;
+  --f:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"Chivo Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --f-marca:"Permanent Marker","Archivo",sans-serif;
+  --topo:68px;
+  --sec:clamp(72px,9vw,128px);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--tinta);color:var(--led);font-family:var(--f);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+p,h1,h2,h3,figure,blockquote,dl,dd{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit}
+section[id],#quiz{scroll-margin-top:calc(var(--topo) + 8px)}
+:focus-visible{outline:2px solid var(--amarelo);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin-inline:auto;padding-inline:clamp(4px,2.2vw,32px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* tipografia: crachá (largo), carroceria (condensado), corpo */
+.olho{display:flex;align-items:center;gap:12px;margin-bottom:20px;font-stretch:125%;font-weight:700;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amarelo)}
+.olho::before{content:"";flex:none;width:28px;height:3px;background:var(--amarelo)}
+.titulo{font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:clamp(2.2rem,5.2vw,4.3rem);line-height:.95;letter-spacing:-.004em;text-wrap:balance}
+.titulo em{font-style:normal;color:var(--amarelo)}
+.titulo.sub{font-size:clamp(1.9rem,3.6vw,2.9rem)}
+.lead{color:var(--nevoa);font-size:1.1rem;line-height:1.55;max-width:60ch;text-wrap:pretty}
+.cab{margin-bottom:clamp(32px,4vw,52px)}
+.cab .lead{margin-top:18px}
+.lockup{position:relative;display:block;font-stretch:62%;font-weight:800;text-transform:uppercase;line-height:.9;letter-spacing:-.004em}
+.lk{display:block;font-size:clamp(2.4rem,7.4vw,5.8rem);text-wrap:balance}
+.lockup.pronto .fit{white-space:nowrap}
+.lk em,.lk.am{font-style:normal;color:var(--amarelo)}
+.lk.larga{font-stretch:125%;font-weight:600;font-size:clamp(1rem,2.9vw,2.5rem);line-height:1.1;letter-spacing:.012em;margin-bottom:.34em}
+.lk.m,.lk.hm{display:none}
+
+/* botões */
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:17px 30px 16px 28px;border:0;background:none;color:var(--carbono);font-family:var(--f);font-stretch:112%;font-weight:800;font-size:.84rem;letter-spacing:.07em;line-height:1.15;text-transform:uppercase;text-decoration:none;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,var(--laranja) -10%,var(--amarelo) 42%,var(--amarelo-claro) 110%);clip-path:polygon(13px 0,100% 0,calc(100% - 13px) 100%,0 100%);transition:filter .2s,background .2s}
+.btn::after{content:"\2192";font-stretch:100%;font-size:1.15em;line-height:1;transition:transform .2s}
+.btn.sm{padding:11px 20px 10px;font-size:.72rem;gap:8px}
+.btn.linha{color:var(--led)}
+.btn.linha::before{background:rgba(243,245,247,.11)}
+.btn.preto{color:var(--amarelo)}
+.btn.preto::before{background:var(--carbono)}
+.btn.largo{width:100%}
+.btn:focus-visible{outline:2px solid var(--led);outline-offset:4px}
+@media (hover:hover){
+  .btn:hover::before{filter:brightness(1.1)}
+  .btn:hover::after{transform:translateX(4px)}
+  .btn.linha:hover{color:var(--carbono)}
+  .btn.linha:hover::before{background:var(--amarelo);filter:none}
+}
+.micro{font-family:var(--f-mono);font-size:.74rem;color:var(--nevoa)}
+
+/* topo */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--tinta)}
+.topo{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(7,7,8,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--linha)}
+.topo-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:var(--topo)}
+.marca{display:block;flex:none}
+.marca img{height:40px;width:auto}
+
+/* hero: teto de LED hexagonal em perspectiva */
+.hero{position:relative;margin-top:calc(-1 * var(--topo) - 1px);padding-top:calc(var(--topo) + 1px);overflow:hidden;background:var(--tinta)}
+.teto{position:absolute;inset:0 0 auto;height:540px;overflow:hidden;pointer-events:none}
+.teto-plano{position:absolute;top:0;left:min(calc(100% - 16px - 2.2vw - 186px),calc(50% + 422px));width:2400px;height:2600px;margin-left:-1200px;transform-origin:50% 0;transform:perspective(760px) rotateX(-63deg);opacity:.5;filter:drop-shadow(0 0 6px rgba(255,255,255,.95)) drop-shadow(0 0 30px rgba(170,205,255,.5));animation:ligar 1.7s linear both}
+.teto-plano svg{display:block;width:100%;height:100%}
+.teto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 28%,var(--tinta) 94%),linear-gradient(90deg,var(--tinta) 0%,rgba(7,7,8,.72) 26%,transparent 60%)}
+@keyframes ligar{0%{opacity:.06}6%{opacity:.42}9%{opacity:.1}16%{opacity:.55}20%{opacity:.2}30%{opacity:.58}34%{opacity:.36}46%,100%{opacity:.5}}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,29vw,372px);gap:clamp(28px,4.4vw,60px);align-items:center;padding-block:clamp(36px,5.4vw,76px) clamp(40px,5vw,64px)}
+.hero-txt{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.hero h1{width:100%;margin-bottom:26px}
+.hero .lead strong{color:var(--led);font-weight:600}
+.cta-linha{display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px;margin-top:24px}
+.nota{margin-top:28px;padding-left:16px;border-left:3px solid var(--amarelo);color:var(--nevoa);font-size:.94rem;line-height:1.5;max-width:58ch}
+.medalhao{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0}
+.anel{width:100%;aspect-ratio:1;padding:5px;border-radius:50%;background:conic-gradient(from 200deg,var(--laranja),var(--amarelo) 30%,var(--amarelo-claro) 50%,var(--amarelo) 70%,var(--laranja));box-shadow:0 0 90px -18px rgba(255,200,4,.5)}
+.anel img{width:100%;height:100%;border-radius:50%;border:6px solid var(--tinta);object-fit:cover;background:#000}
+.medalhao figcaption{position:relative;display:flex;flex-direction:column;gap:2px;margin-top:-30px;max-width:100%;padding:13px 20px 12px;background:var(--tinta);border:1px solid var(--linha);text-align:center}
+.medalhao figcaption::before{content:"";position:absolute;inset:-1px -1px auto;height:3px;background:linear-gradient(90deg,var(--laranja),var(--amarelo),var(--amarelo-claro))}
+.medalhao b{font-stretch:125%;font-weight:800;font-size:.84rem;letter-spacing:.12em;text-transform:uppercase}
+.medalhao span{font-size:.82rem;color:var(--nevoa);line-height:1.35}
+.medalhao .ig{font-family:var(--f-mono);font-size:.72rem}
+.leituras{position:relative;border-top:1px solid var(--linha)}
+.leit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.leit{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:10px;min-width:0;padding:26px 22px 30px;border-left:1px solid var(--linha)}
+.leit:first-child{border-left:0;padding-left:0}
+.leit dd{font-stretch:62%;font-weight:800;font-size:clamp(2.5rem,4.8vw,4rem);line-height:.88;text-transform:uppercase;font-variant-numeric:tabular-nums;white-space:nowrap}
+.leit dd small{display:block;margin-top:9px;font-stretch:125%;font-weight:700;font-size:.66rem;letter-spacing:.18em;line-height:1.2;color:var(--amarelo)}
+.leit dt{font-size:.86rem;color:var(--nevoa);line-height:1.35;max-width:26ch}
+
+/* dor: cenas */
+.dor{position:relative;background-color:var(--piso);background-image:linear-gradient(rgba(243,245,247,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(243,245,247,.022) 1px,transparent 1px);background-size:34px 34px;padding-bottom:var(--sec)}
+.dor-topo{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(72px,9vw,124px) clamp(128px,14vw,200px)}
+.dor-topo>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:scale(1.22);transform-origin:0 62%;filter:saturate(.8)}
+.dor-topo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,7,8,.93) 0%,rgba(7,7,8,.74) 36%,rgba(7,7,8,.12) 66%,rgba(7,7,8,.4) 100%),linear-gradient(180deg,var(--tinta) 0%,transparent 24%,transparent 58%,var(--piso) 100%)}
+.dor-topo .titulo{max-width:24ch}
+.instr{margin-top:24px;font-family:var(--f-mono);font-size:.8rem;color:var(--led)}
+.cenas{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:calc(-1 * clamp(76px,8.5vw,124px))}
+.cena{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:344px;padding:22px;overflow:hidden;cursor:pointer;background:var(--painel);outline:1px solid var(--linha);outline-offset:-1px;-webkit-tap-highlight-color:transparent}
+.cena img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;filter:saturate(.72) brightness(.86);transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .3s}
+.cena::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,7,8,.08) 0%,rgba(7,7,8,.5) 40%,rgba(7,7,8,.95) 76%)}
+.cena input{position:absolute;width:1px;height:1px;opacity:0}
+.caixa{position:absolute;top:16px;right:16px;display:grid;place-items:center;width:34px;height:34px;border:2px solid var(--led);background:rgba(7,7,8,.5);color:transparent;font-style:normal;font-weight:800;font-size:1.15rem;line-height:1;transition:background .15s,border-color .15s,color .15s}
+.caixa::after{content:"\2713"}
+.cena b{font-weight:700;font-size:1.22rem;line-height:1.2;text-wrap:balance}
+.cena .t{display:block;margin-top:8px;color:#c7cad0;font-size:.94rem;line-height:1.45}
+.cena.marcada{outline:3px solid var(--amarelo);outline-offset:-3px}
+.cena.marcada .caixa{background:var(--amarelo);border-color:var(--amarelo);color:var(--carbono)}
+.cena.marcada img{filter:saturate(1) brightness(.96)}
+.cena:focus-within .caixa{box-shadow:0 0 0 3px rgba(243,245,247,.55)}
+@media (hover:hover){.cena:hover img{transform:scale(1.045)}.cena:hover .caixa{border-color:var(--amarelo)}}
+.veredito{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px 28px;margin-top:14px;padding:22px 26px;background:var(--painel);border:1px solid var(--linha)}
+.placar{font-stretch:62%;font-weight:800;font-size:3.3rem;line-height:.9;color:#6d7077;font-variant-numeric:tabular-nums;white-space:nowrap}
+.placar i{font-style:normal;color:var(--led)}
+.veredito p{font-size:1.06rem;color:var(--nevoa);line-height:1.4}
+.veredito.aceso{border-color:var(--amarelo)}
+.veredito.aceso .placar i{color:var(--amarelo)}
+.veredito.aceso p{color:var(--led);font-weight:600}
+
+/* a virada: faixa amarela de piso */
+.virada{background:var(--amarelo);color:var(--carbono);padding-block:clamp(56px,7.5vw,104px)}
+.virada .lockup{line-height:.88}
+.virada .fraco{opacity:.6}
+
+/* história */
+.historia{padding-block:var(--sec)}
+.hist-intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 48px;margin:30px 0 44px;color:var(--nevoa);font-size:1.08rem}
+.hist-intro strong{color:var(--led);font-weight:600}
+.meio{position:relative;aspect-ratio:1200/506;background:var(--painel);user-select:none;-webkit-user-select:none}
+.meio .janela{position:absolute;inset:0;overflow:hidden}
+.meio .janela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.meio .antes{clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0)}
+.fita-w{position:absolute;top:-10px;bottom:-10px;left:var(--pos,50%);width:30px;margin-left:-15px;transform:rotate(.5deg);filter:drop-shadow(0 2px 6px rgba(0,0,0,.55));pointer-events:none}
+.fita{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.04) 0 1px,transparent 1px 3px),linear-gradient(90deg,#d8cb9d,var(--fita) 30%,#f2e8c6 62%,#dbcea2);clip-path:polygon(0 4px,18% 0,40% 5px,62% 1px,82% 4px,100% 0,100% calc(100% - 4px),80% 100%,58% calc(100% - 5px),36% calc(100% - 1px),16% calc(100% - 4px),0 100%)}
+.fita span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);font-family:var(--f-marca);font-size:1.02rem;letter-spacing:.05em;color:var(--tinta-fita);white-space:nowrap}
+.rot{position:absolute;top:16px;padding:6px 16px 4px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.04) 0 1px,transparent 1px 3px),linear-gradient(180deg,#f2e8c6,var(--fita));font-family:var(--f-marca);font-size:1rem;letter-spacing:.04em;line-height:1.2;color:var(--tinta-fita);box-shadow:0 2px 8px rgba(0,0,0,.45);pointer-events:none}
+.rot.e{left:16px;transform:rotate(-2.2deg)}
+.rot.d{right:16px;transform:rotate(1.6deg)}
+.meio input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.meio:has(input:focus-visible){outline:2px solid var(--amarelo);outline-offset:6px}
+.meio-nota{margin-top:20px;font-family:var(--f-mono);font-size:.78rem;color:var(--nevoa)}
+.trilho{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(40px,5vw,64px)}
+.trilho::before{content:"";position:absolute;inset:5px 0 auto;height:2px;background:linear-gradient(90deg,#5c5f66 0%,#5c5f66 28%,var(--amarelo) 62%)}
+.trilho li{position:relative;padding:30px 20px 0 0}
+.trilho li::before{content:"";position:absolute;left:0;top:0;width:12px;height:12px;background:var(--tinta);border:2px solid #7c7f86}
+.trilho li:nth-child(n+3)::before{border-color:var(--amarelo)}
+.trilho li:nth-child(n+4)::before{background:var(--amarelo)}
+.trilho b{display:block;margin-bottom:6px;font-stretch:125%;font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.trilho span{display:block;font-size:.92rem;color:var(--nevoa);line-height:1.4}
+.franq{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr) minmax(0,.7fr);gap:clamp(20px,3vw,36px);align-items:end;margin-top:clamp(56px,7vw,96px)}
+.aspas{padding-right:clamp(0px,3vw,40px);font-size:clamp(1.3rem,2.3vw,1.9rem);font-weight:500;line-height:1.28;text-wrap:pretty}
+.aspas::before{content:"\201C";display:block;height:.42em;margin-bottom:14px;font-stretch:62%;font-weight:800;font-size:7rem;line-height:.8;color:var(--amarelo)}
+.autor{display:block;margin-top:18px;font-style:normal;font-family:var(--f-mono);font-size:.76rem;font-weight:400;line-height:1.5;color:var(--nevoa)}
+.autor a{color:var(--amarelo);text-decoration:none}
+.vaga{position:relative}
+.vaga::before,.vaga::after{content:"";position:absolute;z-index:2;width:28px;height:28px;border:3px solid var(--amarelo);pointer-events:none}
+.vaga::before{left:-8px;top:-8px;border-right:0;border-bottom:0}
+.vaga::after{right:-8px;bottom:-8px;border-left:0;border-top:0}
+.vaga img{width:100%}
+.foto .vaga img{aspect-ratio:3/4;object-fit:cover}
+.legenda{margin-top:14px;font-size:.86rem;color:var(--nevoa);line-height:1.35}
+.legenda b{display:block;margin-bottom:3px;font-stretch:125%;font-weight:800;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amarelo)}
+
+/* método: faixa clara, sob a luz de inspeção */
+.metodo{position:relative;background:var(--papel);color:var(--grafite);padding-block:var(--sec)}
+.metodo::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:#fff;box-shadow:0 0 30px 5px rgba(255,255,255,.5),0 -34px 90px 12px rgba(255,255,255,.1)}
+.metodo .olho{color:var(--grafite)}
+.metodo .titulo em{color:inherit;background:var(--amarelo);padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.metodo .lead{color:var(--chumbo)}
+.trocas{margin-bottom:clamp(56px,7vw,96px);border-top:3px solid var(--grafite)}
+.troca{display:grid;grid-template-columns:minmax(0,1fr) clamp(60px,10vw,140px) minmax(0,1.15fr);align-items:center;gap:clamp(16px,3vw,36px);padding:14px 0;border-bottom:1px solid var(--linha-papel)}
+.troca .de{font-size:1.12rem;color:var(--chumbo);text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:rgba(12,12,14,.5)}
+.troca .seta{position:relative;height:2px;background:var(--grafite)}
+.troca .seta::after{content:"";position:absolute;right:0;top:50%;width:10px;height:10px;border-top:2px solid var(--grafite);border-right:2px solid var(--grafite);transform:translateY(-50%) rotate(45deg)}
+.troca .para{font-stretch:62%;font-weight:800;font-size:clamp(2.5rem,5.4vw,4.2rem);line-height:.9;text-transform:uppercase}
+.pilares-cab{margin-bottom:26px;font-family:var(--f-mono);font-size:.78rem;color:var(--chumbo)}
+.pilares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px;counter-reset:pilar}
+.pilar{min-width:0;padding-top:14px;border-top:3px solid var(--grafite);counter-increment:pilar}
+.pilar::before{content:"Pilar " counter(pilar);display:block;margin-bottom:8px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--chumbo)}
+.pilar b{display:block;margin-bottom:6px;font-stretch:112%;font-weight:800;font-size:1rem;letter-spacing:.06em;line-height:1.25;text-transform:uppercase}
+.pilar span{display:block;color:var(--chumbo);font-size:.96rem;line-height:1.5}
+
+/* prova */
+.prova{padding-block:var(--sec)}
+.destaque{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,72px);align-items:center}
+.destaque .lockup{color:var(--amarelo);line-height:.86}
+.destaque .resto{margin-top:26px;font-size:1.15rem;line-height:1.5;max-width:46ch}
+.print-bloco{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(64px,8vw,112px)}
+.print{transform:rotate(-1.6deg);border:1px solid var(--linha);box-shadow:0 30px 60px -30px #000}
+.print img{width:100%}
+.fala-g{font-stretch:62%;font-weight:800;font-size:clamp(2.1rem,4.6vw,3.7rem);line-height:.94;text-transform:uppercase;text-wrap:balance}
+.print-txt>p{margin-top:18px;max-width:52ch;color:var(--nevoa);font-size:1.06rem}
+.print-txt>p.claro{color:var(--led)}
+.falas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:38px}
+.fala{display:flex;flex-direction:column;gap:12px;min-width:0;padding-top:18px;border-top:1px solid var(--linha)}
+.fala blockquote{font-stretch:62%;font-weight:800;font-size:1.62rem;line-height:1;text-transform:uppercase}
+.quem-fala{display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--nevoa);line-height:1.3}
+.quem-fala img{flex:none;width:38px;height:38px;border-radius:50%;object-fit:cover}
+.fala a{margin-top:auto;font-family:var(--f-mono);font-size:.76rem;color:var(--amarelo);text-decoration:none}
+.mesa{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(64px,8vw,112px)}
+.mesa .lead{margin-top:16px}
+.prova-cta{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:clamp(56px,7vw,96px);text-align:center}
+
+/* caminhos: cada etapa acende uma ponta da coroa */
+.caminhos{background-color:var(--piso);background-image:linear-gradient(rgba(243,245,247,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(243,245,247,.022) 1px,transparent 1px);background-size:34px 34px;padding-block:var(--sec)}
+.escada{border-top:1px solid var(--linha)}
+.degrau{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:18px clamp(20px,3vw,40px);padding:26px 0;border-bottom:1px solid var(--linha)}
+.coroa{display:block;width:96px;height:auto;--ap:rgba(243,245,247,.14);--ac:url(#ouro);--b1:var(--ap);--b2:var(--ap);--b3:var(--ap);--b4:var(--ap);--b5:var(--ap)}
+.coroa.n1,.coroa.n2,.coroa.n3,.coroa.n4,.coroa.n5{--b1:var(--ac)}
+.coroa.n2,.coroa.n3,.coroa.n4,.coroa.n5{--b2:var(--ac)}
+.coroa.n3,.coroa.n4,.coroa.n5{--b3:var(--ac)}
+.coroa.n4,.coroa.n5{--b4:var(--ac)}
+.coroa.n5{--b5:var(--ac)}
+.etapa{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--nevoa)}
+.degrau h3{margin:5px 0 9px;font-stretch:62%;font-weight:800;font-size:clamp(1.8rem,3.3vw,2.6rem);line-height:.95;text-transform:uppercase;text-wrap:balance}
+.degrau p{max-width:64ch;color:var(--nevoa);font-size:.98rem}
+.degrau .pra{margin-top:6px;font-size:.92rem;color:var(--led)}
+.degrau .pra b{font-weight:600;color:var(--amarelo)}
+.cursos{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:10px}
+.cursos a{display:block;padding:6px 12px;border:1px solid var(--linha);font-size:.86rem;color:var(--led);text-decoration:none;transition:border-color .15s,color .15s}
+@media (hover:hover){.cursos a:hover{border-color:var(--amarelo);color:var(--amarelo)}}
+.selo{display:inline-block;margin-left:10px;padding:3px 9px 2px;background:var(--carbono);color:var(--amarelo);font-family:var(--f-mono);font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;vertical-align:1px}
+.degrau.forte{margin-inline:-22px;padding-inline:22px;background:var(--amarelo);border-bottom-color:transparent;color:var(--carbono)}
+.degrau.forte .coroa{--ap:rgba(19,16,6,.2);--ac:var(--carbono)}
+.degrau.forte .etapa,.degrau.forte p{color:rgba(19,16,6,.8)}
+.degrau.forte .pra,.degrau.forte .pra b{color:var(--carbono)}
+
+/* diagnóstico: a vaga */
+.diag{padding-block:var(--sec)}
+.diag-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(32px,5vw,76px);align-items:start}
+.diag-txt{position:sticky;top:calc(var(--topo) + 28px);display:flex;flex-direction:column;gap:20px;min-width:0}
+.diag-txt .olho{margin-bottom:0}
+.itens{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.itens li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:14px;color:var(--nevoa);font-size:.98rem}
+.itens li::before{content:"";width:14px;height:12px;margin-top:.45em;background:var(--amarelo);clip-path:polygon(30% 0,100% 0,70% 100%,0 100%)}
+.itens b{font-weight:600;color:var(--led)}
+.box{position:relative;min-width:0;padding:clamp(24px,3.4vw,42px);border:3px solid var(--amarelo);background:linear-gradient(180deg,#131315,#0a0a0c);box-shadow:0 40px 120px -50px rgba(255,200,4,.5)}
+.box-tag{position:absolute;top:-15px;left:22px;padding:7px 16px 5px;background:var(--amarelo);clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);font-stretch:125%;font-weight:800;font-size:.64rem;letter-spacing:.16em;line-height:1.3;text-transform:uppercase;color:var(--carbono)}
+.seg{display:flex;gap:5px;margin-bottom:26px}
+.seg i{flex:1;height:5px;background:var(--painel-2);transform:skewX(-24deg)}
+.seg i.ok{background:var(--amarelo)}
+.seg i.agora{background:var(--led)}
+.passo{animation:entra .28s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}}
+.q-num{margin-bottom:10px;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;color:var(--nevoa)}
+.q-tit{margin-bottom:22px;font-size:clamp(1.3rem,2.3vw,1.62rem);font-weight:700;line-height:1.22;text-wrap:balance}
+.q-tit:focus,.laudo-prod:focus{outline:none}
+.opcs{display:flex;flex-direction:column;gap:9px}
+.opc{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:14px;width:100%;padding:11px 16px 11px 11px;background:transparent;border:1px solid var(--linha);color:var(--led);font-size:1.02rem;font-weight:500;line-height:1.3;text-align:left;cursor:pointer;transition:border-color .15s,background .15s;-webkit-tap-highlight-color:transparent}
+.letra{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--linha);background:var(--painel);font-family:var(--f-mono);font-size:.8rem;color:var(--nevoa)}
+.opc[aria-pressed="true"]{background:var(--amarelo);border-color:var(--amarelo);color:var(--carbono);font-weight:700}
+.opc[aria-pressed="true"] .letra{background:var(--carbono);border-color:var(--carbono);color:var(--amarelo)}
+@media (hover:hover){.opc:hover{border-color:var(--amarelo)}.opc:hover .letra{border-color:var(--amarelo);color:var(--amarelo)}.opc[aria-pressed="true"]:hover .letra{color:var(--amarelo)}}
+.campo{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.campo label{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--nevoa)}
+.campo input{width:100%;padding:8px 0 10px;background:transparent;border:0;border-bottom:2px solid var(--linha);border-radius:0;color:var(--led);font:inherit;font-size:1.2rem;font-weight:500}
+.campo input::placeholder{color:#5d6068}
+.campo input:focus{outline:none;border-bottom-color:var(--amarelo)}
+.q-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px}
+.voltar{padding:8px 2px;background:none;border:0;border-bottom:1px solid var(--linha);font-family:var(--f-mono);font-size:.76rem;color:var(--nevoa);cursor:pointer}
+@media (hover:hover){.voltar:hover{color:var(--led);border-color:var(--led)}}
+.erro{margin:-4px 0 14px;font-size:.88rem;color:var(--erro)}
+.laudo{display:flex;flex-direction:column;gap:14px}
+.laudo .seg{margin-bottom:8px}
+.laudo-topo{display:flex;align-items:center;gap:18px}
+.coroa-anim{flex:none;width:104px;height:auto}
+.acende{animation:acende .35s ease-out both}
+@keyframes acende{from{opacity:0}}
+.laudo-topo .q-num{margin-bottom:4px;color:var(--amarelo)}
+.laudo-para{font-size:1.05rem;color:var(--nevoa)}
+.laudo-prod{font-stretch:62%;font-weight:800;font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:.94;text-transform:uppercase;text-wrap:balance}
+.laudo-preco{font-stretch:62%;font-weight:800;font-size:1.7rem;line-height:1;color:var(--amarelo)}
+.laudo-desc{color:var(--nevoa)}
+.porque{display:flex;flex-direction:column;gap:8px;margin:2px 0 4px}
+.porque li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:.96rem;color:var(--nevoa)}
+.porque li::before{content:"\2192";font-weight:800;color:var(--amarelo)}
+.enviado{font-size:.92rem;font-weight:600;color:var(--ok)}
+.numero{padding:11px 14px;background:var(--painel);border:1px solid var(--linha);font-size:.86rem;color:var(--nevoa)}
+.refazer{align-self:flex-start;padding:4px 0;background:none;border:0;border-bottom:1px solid var(--linha);font-family:var(--f-mono);font-size:.76rem;color:var(--nevoa);cursor:pointer}
+.vitrine{display:flex;flex-direction:column;gap:22px;margin-top:6px;padding-top:22px;border-top:1px solid var(--linha)}
+.vt-capa{display:block;width:100%;height:auto;border:1px solid var(--linha)}
+.vt-capa.quadrada{max-width:380px}
+.vt-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--f-mono);font-size:.74rem;color:var(--nevoa);text-transform:uppercase;letter-spacing:.04em}
+.vt-meta span::before{content:"■ ";color:var(--amarelo)}
+.vt-h{font-stretch:62%;font-weight:800;font-size:1.5rem;line-height:1;text-transform:uppercase;margin-bottom:10px}
+.vt-cena{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.vt-cena div{padding:10px 12px;background:rgba(243,245,247,.04);border:1px solid var(--linha)}
+.vt-cena dt{font-family:var(--f-mono);font-size:.68rem;color:var(--nevoa);text-transform:uppercase;letter-spacing:.04em}
+.vt-cena dd{margin:2px 0 0;font-weight:700}
+.vt-ganhos{display:flex;flex-direction:column;gap:8px}
+.vt-ganhos li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:.96rem}
+.vt-ganhos li::before{content:"\2713";font-weight:800;color:var(--amarelo)}
+.vt-mod{border:1px solid var(--linha);border-bottom:0}
+.vt-mod:last-of-type{border-bottom:1px solid var(--linha)}
+.vt-mod summary{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;list-style:none}
+.vt-mod summary::-webkit-details-marker{display:none}
+.vt-mod summary b{display:grid;place-items:center;width:34px;height:34px;background:var(--amarelo);color:var(--carbono);font-weight:800}
+.vt-mod summary small{font-family:var(--f-mono);font-size:.7rem;color:var(--nevoa);white-space:nowrap}
+.vt-mod[open] summary{background:rgba(255,200,4,.06)}
+.vt-mod ol{margin:0;padding:4px 14px 14px 60px;list-style:decimal;color:var(--nevoa);font-size:.9rem;display:flex;flex-direction:column;gap:4px}
+.vt-prova{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:16px;align-items:center}
+.vt-prova img{width:100%;height:auto;border:1px solid var(--linha)}
+.vt-prova blockquote{margin:0;font-weight:700;font-size:.98rem;line-height:1.35}
+@media (max-width:520px){.vt-prova{grid-template-columns:96px minmax(0,1fr);align-items:start}}
+.vt-prova p{margin-top:6px;font-size:.86rem;color:var(--nevoa)}
+.vt-prints{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-bottom:14px;overscroll-behavior-x:contain}
+.vt-prints figure{flex:0 0 auto;margin:0;scroll-snap-align:start}
+.vt-prints img{display:block;height:230px;width:auto;max-width:78vw;object-fit:cover;object-position:top;border:1px solid var(--linha)}
+.vt-prints:focus-visible{outline:2px solid var(--amarelo);outline-offset:2px}
+.vt-fala{margin:0 0 12px;padding:2px 0 2px 14px;border-left:3px solid var(--amarelo)}
+.vt-fala p{font-weight:600;font-size:.98rem;line-height:1.4}
+.vt-fala cite{display:block;margin-top:4px;font-style:normal;font-family:var(--f-mono);font-size:.7rem;color:var(--nevoa);text-transform:uppercase;letter-spacing:.04em}
+.vt-nota{font-size:.74rem;color:var(--nevoa)}
+.vt-garantia{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border:1px dashed var(--amarelo)}
+.vt-garantia strong{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--amarelo);color:var(--carbono);font-weight:800;font-size:1.2rem}
+.vt-garantia p{font-size:.9rem;color:var(--nevoa)}
+.vt-garantia p b{color:var(--led)}
+.interno{padding:11px 14px;border:1px dashed var(--linha);font-size:.78rem;color:var(--nevoa)}
+.interno summary{cursor:pointer;font-family:var(--f-mono);color:var(--amarelo)}
+.interno pre{margin:10px 0 0;font-family:var(--f-mono);font-size:.72rem;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+
+/* quem */
+.quem{padding-block:var(--sec)}
+.quem-grid{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(36px,6vw,92px);align-items:center}
+.quem-txt{display:flex;flex-direction:column;gap:16px;min-width:0;color:var(--nevoa);font-size:1.06rem}
+.quem-txt .olho{margin-bottom:0}
+.quem-txt .lockup{margin-bottom:8px;color:var(--led)}
+.quem-txt p{max-width:62ch}
+.quem-txt strong{font-weight:600;color:var(--led)}
+.arrobas{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.arrobas a{padding:8px 13px;border:1px solid var(--linha);font-family:var(--f-mono);font-size:.76rem;color:var(--led);text-decoration:none}
+@media (hover:hover){.arrobas a:hover{border-color:var(--amarelo);color:var(--amarelo)}}
+
+/* dúvidas */
+.duvidas{background:var(--piso);padding-block:var(--sec)}
+.duv-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,76px);align-items:start}
+.faq{border-top:1px solid var(--linha)}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq summary{display:grid;grid-template-columns:minmax(0,1fr) 28px;align-items:center;gap:20px;padding:22px 0;font-size:1.14rem;font-weight:600;line-height:1.3;list-style:none;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--f-mono);font-size:1.5rem;font-weight:400;line-height:1;text-align:center;color:var(--amarelo);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{max-width:66ch;padding:0 48px 24px 0;color:var(--nevoa)}
+
+/* final */
+.final{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(88px,11vw,168px)}
+.final>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 38%;opacity:.5}
+.final::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--tinta) 0%,rgba(7,7,8,.5) 38%,rgba(7,7,8,.72) 72%,var(--tinta) 100%)}
+.final .lockup{margin-bottom:30px}
+.final-cta{display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px}
+.final-cta span{font-size:1.02rem;color:var(--led)}
+
+.rodape{padding-block:36px 40px;border-top:1px solid var(--linha);color:var(--nevoa);font-size:.84rem}
+.rod-in{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px 32px}
+.rodape img{height:46px;width:auto}
+.rodape a{text-decoration:none}
+.rod-nota{max-width:92ch;margin-top:22px;font-family:var(--f-mono);font-size:.7rem;line-height:1.6;color:#82858d}
+.barra{display:none}
+
+@media (max-width:1020px){
+  .lk.hd{display:none}
+  .lk.hm{display:block}
+  .franq{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .aspas{grid-column:1/-1;padding-right:0}
+  .cenas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pilares{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .print-bloco{grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:22px 36px}
+  .medalhao{order:-1;flex-direction:row;align-items:center;gap:12px;justify-self:start}
+  .anel{flex:none;width:58px;padding:2.5px;box-shadow:none}
+  .anel img{border-width:2.5px}
+  .medalhao figcaption{margin:0;padding:0;background:none;border:0;text-align:left}
+  .medalhao figcaption::before,.medalhao .ig{display:none}
+  .teto{height:330px}
+  .teto-plano{left:74%;width:1400px;height:1800px;margin-left:-700px;transform:perspective(520px) rotateX(-62deg)}
+  .teto::after{background:linear-gradient(180deg,transparent 10%,var(--tinta) 88%),linear-gradient(90deg,rgba(7,7,8,.75) 0%,transparent 70%)}
+  .leit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .leit{padding:20px 14px 22px}
+  .leit:nth-child(odd){border-left:0;padding-left:0}
+  .leit:nth-child(n+3){border-top:1px solid var(--linha)}
+  .dor-topo>img{transform:none;object-position:24% 60%}
+  .dor-topo::after{background:linear-gradient(90deg,rgba(7,7,8,.88) 0%,rgba(7,7,8,.6) 55%,rgba(7,7,8,.25) 100%),linear-gradient(180deg,var(--tinta) 0%,transparent 26%,transparent 56%,var(--piso) 100%)}
+  .veredito{grid-template-columns:auto minmax(0,1fr)}
+  .veredito .btn{grid-column:1/-1}
+  .hist-intro{grid-template-columns:minmax(0,1fr)}
+  .trilho{grid-template-columns:minmax(0,1fr)}
+  .trilho::before{inset:0 auto 0 5px;width:2px;height:auto;background:linear-gradient(180deg,#5c5f66 0%,#5c5f66 28%,var(--amarelo) 62%)}
+  .trilho li{padding:0 0 22px 32px}
+  .trilho li:last-child{padding-bottom:0}
+  .destaque,.print-bloco,.mesa,.diag-grid,.quem-grid,.duv-grid{grid-template-columns:minmax(0,1fr)}
+  .print{max-width:400px}
+  .diag-txt{position:static}
+  .quem-grid .vaga{max-width:300px}
+  .degrau{grid-template-columns:68px minmax(0,1fr)}
+  .coroa{width:64px}
+  .degrau .btn{grid-column:1/-1}
+  .barra{display:block;position:fixed;inset:auto 0 0;z-index:55;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(7,7,8,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--linha);transition:transform .25s}
+  .barra.some{transform:translateY(110%)}
+  .rodape{padding-bottom:124px}
+}
+@media (max-width:760px){
+  .lk.d{display:none}
+  .lk.m{display:block}
+  .meio{aspect-ratio:4/3}
+  .troca{grid-template-columns:minmax(0,1fr);gap:2px;padding:14px 0 16px}
+  .troca .seta{display:none}
+  .troca .de{font-size:1rem}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .topo .btn{display:none}
+  .btn{padding:16px 22px 15px;font-size:.76rem;letter-spacing:.04em;gap:8px}
+  .cenas{grid-template-columns:minmax(0,1fr);gap:10px}
+  .cena{min-height:212px;padding:18px}
+  .cena b{font-size:1.14rem;padding-right:44px}
+  .pilares,.falas{grid-template-columns:minmax(0,1fr)}
+  .franq{gap:28px 16px}
+  .faq details p{padding-right:0}
+  .box-tag{left:14px}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="ouro" gradientUnits="userSpaceOnUse" x1="11" y1="0" x2="465" y2="0"><stop offset="0" stop-color="#fe9e04"/><stop offset=".5" stop-color="#ffc804"/><stop offset="1" stop-color="#ffe760"/></linearGradient>
+    <pattern id="colmeia" width="86.6" height="150" patternUnits="userSpaceOnUse"><path d="M43.3 0 86.6 25V75L43.3 100 0 75V25ZM43.3 100V150" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></pattern>
+    <symbol id="coroa" viewBox="0 0 476 270">
+      <path style="fill:var(--ac)" d="M35 218H441L429 265H47Z"/>
+      <path style="fill:var(--b1)" d="M11 120 54 99 85 218H35Z"/>
+      <path style="fill:var(--b2)" d="M108 71 153 49 173 218H125Z"/>
+      <path style="fill:var(--b3)" d="M216 18 238 6 260 18V218H216Z"/>
+      <path style="fill:var(--b4)" d="M323 49 368 71 351 218H303Z"/>
+      <path style="fill:var(--b5)" d="M422 99 465 120 441 218H391Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="topo gut">
+  <div class="wrap topo-in">
+    <a class="marca" href="#inicio" aria-label="Domínio, voltar ao início"><img src="img/logo.webp" alt="Domínio" width="480" height="225"></a>
+    <a class="btn sm" href="#diagnostico">Fazer meu diagnóstico</a>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="teto" aria-hidden="true"><div class="teto-plano"><svg><rect width="100%" height="100%" fill="url(#colmeia)"/></svg></div></div>
+  <div class="gut">
+    <div class="wrap hero-grid">
+      <div class="hero-txt">
+        <p class="olho">Para donos de estética automotiva</p>
+        <h1 class="lockup">
+          <span class="sr">Sua estética vive cheia. Então por que não sobra dinheiro no fim do mês?</span>
+          <span class="lk larga fit" data-max="46" aria-hidden="true">Sua estética vive cheia.</span>
+          <span class="lk am fit hd" data-max="116" aria-hidden="true">Então por que não sobra</span>
+          <span class="lk am fit hd" data-max="116" aria-hidden="true">dinheiro no fim do mês?</span>
+          <span class="lk am fit hm" data-max="104" aria-hidden="true">Então por que não</span>
+          <span class="lk am fit hm" data-max="104" aria-hidden="true">sobra dinheiro</span>
+          <span class="lk am fit hm" data-max="104" aria-hidden="true">no fim do mês?</span>
+        </h1>
+        <p class="lead">Na maioria das estéticas o problema não é falta de cliente. <strong>É falta de estrutura:</strong> preço errado, dono preso no operacional e comercial no improviso.</p>
+        <div class="cta-linha">
+          <a class="btn" href="#diagnostico">Descobrir meu próximo passo</a>
+          <span class="micro">Diagnóstico gratuito · 8 perguntas · resultado na hora</span>
+        </div>
+        <p class="nota">Luana e Marciano resolveram isso dentro da própria operação, saíram de uma tenda e hoje vendem mais de R$1 milhão por ano com a Aspecto. Esse é o método que a Domínio ensina.</p>
+      </div>
+      <figure class="medalhao">
+        <div class="anel"><img src="img/lm-medalhao.webp" alt="Luana e Marciano com a camiseta da Domínio" width="760" height="760" fetchpriority="high"></div>
+        <figcaption>
+          <b>Luana e Marciano</b>
+          <span>Donos da Aspecto · fundadores da Domínio</span>
+          <span class="ig">@luanaemarciano · 101 mil seguidores</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="leituras gut">
+    <dl class="wrap leit-grid">
+      <div class="leit"><dt>em vendas na Aspecto Estética Automotiva</dt><dd>+R$1&nbsp;mi<small>por ano</small></dd></div>
+      <div class="leit"><dt>do setor crescendo com o método</dt><dd>+200<small>empresas</small></dd></div>
+      <div class="leit"><dt>da Aspecto Estética Automotiva já abertas</dt><dd>3<small>franquias</small></dd></div>
+      <div class="leit"><dt>acompanhando o dia a dia no @luanaemarciano</dt><dd>101&nbsp;mil<small>seguidores</small></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="dor" id="dor">
+  <div class="dor-topo">
+    <img src="img/cena-noite.webp" alt="" width="1200" height="675">
+    <div class="gut">
+      <div class="wrap">
+        <p class="olho">Seja sincero com você</p>
+        <h2 class="titulo">Se você se reconhece em <em>duas dessas</em>, sua estética tem um problema de estrutura</h2>
+        <p class="instr">&darr; Toque nas que são a sua realidade hoje</p>
+      </div>
+    </div>
+  </div>
+  <div class="gut">
+    <div class="wrap">
+      <div class="cenas" id="cenas">
+        <label class="cena"><img src="img/cena-preco.webp" alt="" loading="lazy" width="800" height="533" style="object-position:50% 20%"><input type="checkbox" id="dor-preco"><i class="caixa" aria-hidden="true"></i><b>Cobra barato pra não perder pro lava-rápido</b><span class="t">E trabalha o dobro pra sobrar o mesmo. O carro sai impecável e a margem sai zerada.</span></label>
+        <label class="cena"><img src="img/cena-pacote.webp" alt="" loading="lazy" width="800" height="450" style="object-position:38% 20%"><input type="checkbox" id="dor-pacote"><i class="caixa" aria-hidden="true"></i><b>Fecha pacote grande com garagista e concessionária</b><span class="t">O volume brilha os olhos. Na conta do custo hora, você está pagando pra trabalhar.</span></label>
+        <label class="cena"><img src="img/cena-tecnico.webp" alt="" loading="lazy" width="800" height="450" style="object-position:22% 20%"><input type="checkbox" id="dor-tecnico"><i class="caixa" aria-hidden="true"></i><b>É o melhor técnico da própria empresa</b><span class="t">E justamente por isso não consegue sair da operação pra cuidar do negócio.</span></label>
+        <label class="cena"><img src="img/cena-whats.webp" alt="" loading="lazy" width="800" height="533" style="object-position:70% 30%"><input type="checkbox" id="dor-whats"><i class="caixa" aria-hidden="true"></i><b>WhatsApp cheio de orçamento que não fecha</b><span class="t">Responde no intervalo entre um polimento e outro, manda o preço e o cliente some.</span></label>
+        <label class="cena"><img src="img/cena-contas.webp" alt="" loading="lazy" width="800" height="533" style="object-position:30% 30%"><input type="checkbox" id="dor-lucro"><i class="caixa" aria-hidden="true"></i><b>O faturamento cresceu, o lucro não veio</b><span class="t">Contratou, comprou equipamento, alugou espaço maior. E continua correndo pra pagar as contas do mês seguinte.</span></label>
+        <label class="cena"><img src="img/cena-dono.webp" alt="" loading="lazy" width="800" height="533" style="object-position:34% 30%"><input type="checkbox" id="dor-operacao"><i class="caixa" aria-hidden="true"></i><b>Investiu no negócio, mas não domina a operação</b><span class="t">Montou a estrutura e contratou técnicos, mas não sabe precificar, liderar a equipe nem atrair o cliente certo.</span></label>
+      </div>
+      <div class="veredito" id="veredito" aria-live="polite">
+        <div class="placar" aria-hidden="true"><i id="dor-n">0</i>/6</div>
+        <p id="dor-msg">Toque nas situações que são a sua realidade hoje.</p>
+        <a class="btn" href="#diagnostico">Fazer meu diagnóstico</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="virada gut" aria-label="A virada">
+  <div class="wrap">
+    <p class="lockup">
+      <span class="sr">Isso não se resolve com mais esforço. Se resolve com estratégia.</span>
+      <span class="lk fit d fraco" data-max="130" aria-hidden="true">Isso não se resolve com mais esforço.</span>
+      <span class="lk fit d" data-max="200" aria-hidden="true">Se resolve com estratégia.</span>
+      <span class="lk fit m fraco" data-max="120" aria-hidden="true">Isso não se resolve</span>
+      <span class="lk fit m fraco" data-max="120" aria-hidden="true">com mais esforço.</span>
+      <span class="lk fit m" data-max="130" aria-hidden="true">Se resolve com</span>
+      <span class="lk fit m" data-max="170" aria-hidden="true">estratégia.</span>
+    </p>
+  </div>
+</section>
+
+<section class="historia gut" id="historia">
+  <div class="wrap">
+    <p class="olho">A história da Aspecto</p>
+    <h2 class="lockup">
+      <span class="sr">Da tenda ao premium</span>
+      <span class="lk fit d" data-max="210" aria-hidden="true">Da tenda ao <em>premium</em></span>
+      <span class="lk fit m" data-max="170" aria-hidden="true">Da tenda</span>
+      <span class="lk fit m am" data-max="170" aria-hidden="true">ao premium</span>
+    </h2>
+    <div class="hist-intro">
+      <p>A Aspecto Estética Automotiva não nasceu bonita. Nasceu <strong>debaixo de uma tenda</strong>, com chão de cimento, carro na rampa e os donos fazendo tudo ao mesmo tempo: lavando, polindo, atendendo e cobrando.</p>
+      <p>Erraram no preço, na gestão, nos processos e na contratação. Ficaram presos no operacional. A virada veio quando entenderam que <strong>não faltava cliente, faltava estrutura</strong>.</p>
+    </div>
+    <div class="meio" id="compare" style="--pos:50%">
+      <div class="janela">
+        <img src="img/depois.webp" alt="Salão premium da Aspecto Estética Automotiva hoje" width="1200" height="513" loading="lazy">
+        <img class="antes" src="img/antes.webp" alt="Início da Aspecto, operando debaixo de uma tenda" width="1200" height="502" loading="lazy">
+      </div>
+      <span class="rot e" aria-hidden="true">ANTES</span>
+      <span class="rot d" aria-hidden="true">HOJE</span>
+      <div class="fita-w" aria-hidden="true"><div class="fita"><span>50/50</span></div></div>
+      <input type="range" id="compareRange" min="0" max="100" value="50" aria-label="Arraste para comparar a tenda onde a Aspecto começou com o salão de hoje">
+    </div>
+    <p class="meio-nota">&harr; Arraste a fita pra comparar. Mesma empresa, mesmos donos. O que mudou foi a estrutura.</p>
+    <ol class="trilho">
+      <li><b>A tenda</b><span>Operação improvisada, dono fazendo tudo</span></li>
+      <li><b>Os erros</b><span>Preço errado, sem gestão, sem processo, contratação no escuro</span></li>
+      <li><b>A virada</b><span>Gestão, vendas e processos organizados, um pilar de cada vez</span></li>
+      <li><b>O premium</b><span>Salão próprio e mais de R$1 milhão por ano em vendas</span></li>
+      <li><b>As franquias</b><span>3 unidades franqueadas da Aspecto abertas</span></li>
+    </ol>
+    <div class="franq">
+      <blockquote class="aspas">Saímos da operação, enfrentamos desafios, erramos, aprendemos e transformamos nosso método em algo capaz de impactar outras empresas e outras famílias.<cite class="autor">Luana e Marciano, na inauguração da primeira franquia</cite></blockquote>
+      <figure class="foto">
+        <div class="vaga"><img src="img/cajuru.webp" alt="Inauguração da franquia Aspecto Cajuru, em Curitiba" loading="lazy" width="361" height="640"></div>
+        <figcaption class="legenda"><b>Maio de 2026</b>1ª franquia: Aspecto Cajuru, Curitiba-PR</figcaption>
+      </figure>
+      <figure class="foto">
+        <div class="vaga"><img src="img/itumbiara.webp" alt="Inauguração da franquia Aspecto em Itumbiara, Goiás" loading="lazy" width="361" height="640"></div>
+        <figcaption class="legenda"><b>Agosto de 2026</b>2ª franquia: Aspecto Itumbiara-GO</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="metodo gut" id="metodo">
+  <div class="wrap">
+    <div class="cab">
+      <p class="olho">O Método Domínio</p>
+      <h2 class="titulo">O que muda quando sua estética <em>vira empresa</em></h2>
+      <p class="lead">O mesmo caminho que tirou a Aspecto da tenda, organizado pra você aplicar no seu negócio.</p>
+    </div>
+    <div class="trocas">
+      <div class="troca"><span class="de">Prestador de serviço</span><span class="seta" aria-hidden="true"></span><span class="para">Empresário</span></div>
+      <div class="troca"><span class="de">Improviso</span><span class="seta" aria-hidden="true"></span><span class="para">Estrutura</span></div>
+      <div class="troca"><span class="de">Tudo depende do dono</span><span class="seta" aria-hidden="true"></span><span class="para">Processos</span></div>
+      <div class="troca"><span class="de">Vendas ocasionais</span><span class="seta" aria-hidden="true"></span><span class="para">Comercial</span></div>
+      <div class="troca"><span class="de">Faturamento sem controle</span><span class="seta" aria-hidden="true"></span><span class="para">Gestão</span></div>
+    </div>
+    <p class="pilares-cab">Os 5 pilares do método, na ordem em que são ensinados:</p>
+    <div class="pilares">
+      <div class="pilar"><b>Posicionamento</b><span>Espaço, Instagram e experiência do cliente pra parar de competir por preço.</span></div>
+      <div class="pilar"><b>Precificação</b><span>Custo hora e carga operacional: o preço que paga a conta e sobra lucro.</span></div>
+      <div class="pilar"><b>Atendimento e vendas</b><span>WhatsApp, upsell na prática e os 3 motivos pro cliente não comprar.</span></div>
+      <div class="pilar"><b>Canais de aquisição</b><span>Meta Ads, Google, Google Meu Negócio, Instagram e influenciadores.</span></div>
+      <div class="pilar"><b>Gestão e processos</b><span>Financeiro, checklist de entrada e saída e a estrutura de boxes da Aspecto.</span></div>    </div>
+  </div>
+</section>
+
+<section class="prova gut" id="resultados">
+  <div class="wrap">
+    <div class="cab">
+      <p class="olho">Quem aplicou</p>
+      <h2 class="titulo">Resultado de quem <em>parou de improvisar</em></h2>
+    </div>
+    <div class="destaque">
+      <blockquote>
+        <p class="lockup">
+          <span class="sr">“Nosso faturamento mais que dobrou”</span>
+          <span class="lk fit" data-max="150" aria-hidden="true">“Nosso faturamento</span>
+          <span class="lk fit" data-max="170" aria-hidden="true">mais que dobrou”</span>
+        </p>
+        <p class="resto">“Mas, mais do que isso, aprendemos a enxergar o nosso negócio de uma forma muito diferente, com mais clareza, estratégia e consciência sobre onde queríamos chegar.”</p>
+        <cite class="autor">Zapelini Estética Automotiva, após cerca de um ano com a Domínio · <a href="https://www.instagram.com/p/Dd1pLxCRKGt/" target="_blank" rel="noopener">ver o post &nearr;</a></cite>
+      </blockquote>
+      <figure>
+        <div class="vaga"><img src="img/zapelini.webp" alt="Equipe da Zapelini Estética Automotiva com Luana e Marciano no Detailer Fest Brasil 2026" loading="lazy" width="586" height="640"></div>
+        <figcaption class="legenda"><b>Detailer Fest Brasil 2026</b>Zapelini com Luana e Marciano</figcaption>
+      </figure>
+    </div>
+    <div class="print-bloco">
+      <figure class="print"><img src="img/feedback.webp" alt="Print de conversa no WhatsApp com o depoimento de mentorados da Domínio" loading="lazy" width="518" height="640"></figure>
+      <div class="print-txt">
+        <blockquote class="fala-g">“Esse foi o melhor investimento que já fizemos.”</blockquote>
+        <p class="claro">“Fechamos o mês com muito menos carros por conta da chuva e ainda bateu um mês bom nosso quando cobrava menos e pegava mais carro. Foi surreal.”</p>
+        <p>“Hoje conseguimos sair mais com nossos filhos e até compramos um carro.”</p>
+        <cite class="autor">Mensagem de mentorados da Formação Domínio, por WhatsApp</cite>
+        <div class="falas">
+          <div class="fala">
+            <div class="quem-fala"><img src="img/previs.webp" alt="" width="158" height="150" loading="lazy"><span>Mentorado da<br>Formação Domínio</span></div>
+            <blockquote>“Mudamos tudo e agora temos previsibilidade na agenda”</blockquote>
+            <a href="https://www.instagram.com/reel/DexfDn7No8t/" target="_blank" rel="noopener">&#9654; Assistir o depoimento</a>
+          </div>
+          <div class="fala">
+            <div class="quem-fala"><span>Mentorado da<br>Formação Domínio</span></div>
+            <blockquote>“Eu evoluí na mentoria o que não evoluí nos outros anos batendo cabeça”</blockquote>
+            <a href="https://www.instagram.com/reel/Deu2bgbPeFS/" target="_blank" rel="noopener">&#9654; Assistir o depoimento</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mesa">
+      <div>
+        <p class="olho">Mesa do Conselho</p>
+        <h3 class="titulo sub">4 encontros ao vivo por mês</h3>
+        <p class="lead">Com Luana, Marciano e Thiago respondendo as dúvidas da sua operação, junto com outros donos de estética que estão no mesmo caminho.</p>
+      </div>
+      <figure class="vaga"><img src="img/mesa.webp" alt="Encontro ao vivo da Mesa do Conselho, com mentorados em videochamada" loading="lazy" width="960" height="680"></figure>
+    </div>
+    <div class="prova-cta">
+      <a class="btn" href="#diagnostico">Quero o diagnóstico da minha estética</a>
+      <span class="micro">Gratuito · leva 2 minutos</span>
+    </div>
+  </div>
+</section>
+
+<section class="caminhos gut" id="caminhos">
+  <div class="wrap">
+    <div class="cab">
+      <p class="olho">Os caminhos da Domínio</p>
+      <h2 class="titulo">Um caminho pra <em>cada momento</em> do seu negócio</h2>
+      <p class="lead">Você não precisa começar pelo mais caro. Precisa começar pelo certo. Se ficar na dúvida, o diagnóstico logo abaixo indica qual é o seu.</p>
+    </div>
+    <div class="escada">
+      <div class="degrau">
+        <svg class="coroa n1" viewBox="0 0 476 270" aria-hidden="true"><use href="#coroa"/></svg>
+        <div>
+          <span class="etapa">Etapa 1 · Começando</span>
+          <h3>Lavação que Dá Lucro</h3>
+          <p>Aprenda a ter mais lucro nas suas lavagens, aumentando o ticket médio e ficando atento a oportunidades que estão todos os dias na sua estética e você não vê.</p>
+          <p class="pra">Pra <b>quem está começando ou quer testar o método antes de investir mais</b></p>
+        </div>
+        <a class="btn linha" target="_blank" rel="noopener" href="https://chk.eduzz.com/39ZRJZ8DWE">Quero esse curso</a>
+      </div>
+      <div class="degrau">
+        <svg class="coroa n2" viewBox="0 0 476 270" aria-hidden="true"><use href="#coroa"/></svg>
+        <div>
+          <span class="etapa">Etapa 2 · Dor específica</span>
+          <h3>Cursos avulsos</h3>
+          <p>Curso Focado. Qual desses problemas você acha que trava a sua operação?</p>
+          <ul class="cursos"><li><a target="_blank" rel="noopener" href="https://pay.kiwify.com.br/pNGdkfZ">Precificação &nearr;</a></li><li><a target="_blank" rel="noopener" href="https://pay.kiwify.com.br/ENUY43M">Vendas e Canais de Aquisição &nearr;</a></li><li><a target="_blank" rel="noopener" href="https://pay.kiwify.com.br/Q0XIQy5">Gestão de Estética Automotiva &nearr;</a></li><li><a target="_blank" rel="noopener" href="https://pay.kiwify.com.br/Ld94sTN">Posicionamento &nearr;</a></li></ul>
+        </div>
+      </div>
+      <div class="degrau">
+        <svg class="coroa n3" viewBox="0 0 476 270" aria-hidden="true"><use href="#coroa"/></svg>
+        <div>
+          <span class="etapa">Etapa 3 · Estruturando</span>
+          <h3>Formação Domínio Gravada</h3>
+          <p>A metodologia completa da Luana e do Marciano, que os fez faturar mais de 1 milhão no ano, disponibilizada em aulas gravadas para você assistir e aplicar na sua estética.</p>
+          <p class="pra">Pra <b>quem quer o caminho inteiro e consegue aplicar sozinho</b></p>
+        </div>
+        <a class="btn linha" target="_blank" rel="noopener" href="https://pay.kiwify.com.br/F1B1kPb">Quero esse curso</a>
+      </div>
+      <div class="degrau forte">
+        <svg class="coroa n4" viewBox="0 0 476 270" aria-hidden="true"><use href="#coroa"/></svg>
+        <div>
+          <span class="etapa">Etapa 4 · Crescendo <span class="selo">Com acompanhamento ao vivo</span></span>
+          <h3>Formação Domínio + Mesa do Conselho</h3>
+          <p>O método completo mais 4 encontros ao vivo por mês com Luana, Marciano e Thiago pra resolver as dúvidas da sua operação e destravar de vez seu faturamento.</p>
+          <p class="pra">Pra <b>quem já tem a estética rodando e quer implementar com acompanhamento</b></p>
+        </div>
+        <a class="btn preto" href="#diagnostico">Ver se é o meu momento</a>
+      </div>
+      <div class="degrau">
+        <svg class="coroa n5" viewBox="0 0 476 270" aria-hidden="true"><use href="#coroa"/></svg>
+        <div>
+          <span class="etapa">Etapa 5 · Virada</span>
+          <h3>Plano de Ação</h3>
+          <p>Diagnóstico 1:1 personalizado para o seu negócio. Se você vai investir em uma estrutura do zero e deseja ter um acompanhamento de perto da Luana e do Marciano, aplicando estratégias para ter lucro desde o primeiro mês, ou se você já está há anos no mercado, sente que sua operação está travada e quer um plano de ação, esse é o melhor caminho.</p>
+          <p class="pra">Pra <b>estéticas maiores ou investidores que precisam de um plano sob medida</b></p>
+        </div>
+        <a class="btn linha" href="#diagnostico">Ver se é o meu momento</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="diag gut" id="diagnostico">
+  <div class="wrap diag-grid">
+    <div class="diag-txt">
+      <p class="olho">Diagnóstico gratuito</p>
+      <h2 class="titulo">Qual é o próximo passo <em>da sua estética?</em></h2>
+      <p class="lead">Responda 8 perguntas rápidas sobre o seu negócio e veja na hora qual caminho faz sentido pra você agora.</p>
+      <ul class="itens">
+        <li><span><b>Indicação honesta.</b> Se o seu momento é um curso de entrada, é isso que vamos indicar.</span></li>
+        <li><span><b>Resultado na hora,</b> sem precisar esperar ninguém te ligar.</span></li>
+        <li><span><b>Se fizer sentido,</b> nosso time fala com você no WhatsApp já com a sua ficha em mãos.</span></li>
+      </ul>
+    </div>
+    <div class="box" id="quiz">
+      <span class="box-tag">Sua vaga · diagnóstico</span>
+      <div id="passos"></div>
+    </div>
+  </div>
+</section>
+
+<section class="quem gut" id="quem">
+  <div class="wrap quem-grid">
+    <div class="vaga"><img src="img/lm_walk.webp" alt="Luana e Marciano caminhando na sede da Aspecto" loading="lazy" width="360" height="470"></div>
+    <div class="quem-txt">
+      <p class="olho">Quem está por trás</p>
+      <h2 class="lockup">
+        <span class="sr">Não é teoria. É operação.</span>
+        <span class="lk fit" data-max="128" aria-hidden="true">Não é teoria.</span>
+        <span class="lk fit am" data-max="128" aria-hidden="true">É operação.</span>
+      </h2>
+      <p><strong>Luana e Marciano</strong> são donos da Aspecto Estética Automotiva. Construíram o método dentro da própria estética, errando e acertando com o dinheiro deles, antes de ensinar qualquer pessoa.</p>
+      <p>Junto com <strong>Thiago Ducas</strong>, fundaram a <strong>Domínio</strong> pra levar esse método a donos de estética do Brasil inteiro: gestão, precificação, comercial, processos, marketing e tráfego, sempre de acordo com o momento de cada negócio.</p>
+      <div class="arrobas">
+        <a href="https://www.instagram.com/luanaemarciano/" target="_blank" rel="noopener">@luanaemarciano</a>
+        <a href="https://www.instagram.com/thiagodukas/" target="_blank" rel="noopener">@thiagodukas</a>
+        <a href="https://www.instagram.com/assessoriadominio/" target="_blank" rel="noopener">@assessoriadominio</a>
+        <a href="https://www.instagram.com/aspectoesteticaautomotiva/" target="_blank" rel="noopener">@aspectoesteticaautomotiva</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="duvidas gut" id="duvidas">
+  <div class="wrap duv-grid">
+    <div>
+      <p class="olho">Dúvidas frequentes</p>
+      <h2 class="titulo">Antes de você decidir</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Funciona pra quem tem lava jato ou trabalha com película?</summary><p>Sim. Atendemos donos de lava jato que querem migrar pra estética automotiva e também o nicho de películas. A base do método, preço certo, gestão e comercial, é a mesma.</p></details>
+      <details><summary>Minha cidade é pequena. Funciona pra mim?</summary><p>O que muda o resultado é preço certo, processo e comercial, não o tamanho da cidade. A Aspecto fica em Forquilhinha (SC), uma cidade com cerca de 30 mil habitantes. Se lá ela fatura mais de R$1 milhão por ano, a sua estética também pode.</p></details>
+      <details><summary>Já fiz curso e não funcionou. O que é diferente aqui?</summary><p>O método nasceu dentro de uma operação real, a Aspecto, e não em sala de aula. Na mentoria você ainda leva as dúvidas da sua estética pra Mesa do Conselho, ao vivo, 4 vezes por mês, com Luana, Marciano e Thiago.</p></details>
+      <details><summary>Não tenho tempo pra estudar.</summary><p>Falta de tempo é justamente o sintoma de uma estética que depende 100% do dono. O primeiro objetivo do método é organizar preço, processo e equipe pra você sair do operacional e ter tempo de qualidade para você e sua família.</p></details>
+      <details><summary>Quanto custa?</summary><p>Tem caminho pra cada momento, do curso de entrada ao acompanhamento 1:1. O diagnóstico é gratuito e indica o produto certo pro seu momento, sem empurrar o mais caro.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final gut">
+  <img src="img/fachada.webp" alt="" loading="lazy" width="1000" height="775">
+  <div class="wrap">
+    <h2 class="lockup">
+      <span class="sr">Sua estética pode continuar no improviso. Ou pode virar empresa.</span>
+      <span class="lk fit d" data-max="120" aria-hidden="true">Sua estética pode continuar no improviso.</span>
+      <span class="lk fit d am" data-max="210" aria-hidden="true">Ou pode virar empresa.</span>
+      <span class="lk fit m" data-max="110" aria-hidden="true">Sua estética pode</span>
+      <span class="lk fit m" data-max="110" aria-hidden="true">continuar no improviso.</span>
+      <span class="lk fit m am" data-max="130" aria-hidden="true">Ou pode virar</span>
+      <span class="lk fit m am" data-max="170" aria-hidden="true">empresa.</span>
+    </h2>
+    <div class="final-cta">
+      <a class="btn" href="#diagnostico">Fazer meu diagnóstico gratuito</a>
+      <span>Leva 2 minutos pra descobrir por onde começar.</span>
+    </div>
+  </div>
+</section>
+
+<footer class="rodape gut">
+  <div class="wrap">
+    <div class="rod-in">
+      <img src="img/logo.webp" alt="Domínio" width="480" height="225" loading="lazy">
+      <span>Assessoria Domínio · Acelerando studios automotivos</span>
+      <span><a href="https://www.instagram.com/assessoriadominio/" target="_blank" rel="noopener">@assessoriadominio</a> · <a href="https://www.instagram.com/luanaemarciano/" target="_blank" rel="noopener">@luanaemarciano</a></span>
+    </div>
+    <p class="rod-nota">Fotos da Aspecto, das franquias, dos fundadores e da Mesa do Conselho são reais, assim como os depoimentos. As cenas da seção “Seja sincero com você” são ilustrativas.</p>
+  </div>
+</footer>
+
+<div class="barra" id="barra"><a class="btn largo" href="#diagnostico">Fazer meu diagnóstico grátis</a></div>
+
+<script>
+(function(){
+"use strict";
+function $(id){ return document.getElementById(id); }
+var reduz = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+/* âncoras internas */
+document.addEventListener("click", function(e){
+  var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+  if (!a) return;
+  var alvo = $(a.getAttribute("href").slice(1));
+  if (!alvo) return;
+  e.preventDefault();
+  alvo.scrollIntoView({behavior: reduz ? "auto" : "smooth", block: "start"});
+});
+
+/* blocos de título ajustados à largura da coluna */
+function ajustar(){
+  var blocos = document.querySelectorAll(".lockup");
+  for (var b = 0; b < blocos.length; b++) {
+    var bloco = blocos[b], larg = bloco.clientWidth;
+    if (!larg) continue;
+    var linhas = bloco.querySelectorAll(".fit");
+    for (var l = 0; l < linhas.length; l++) {
+      var el = linhas[l];
+      if (getComputedStyle(el).display === "none") continue;
+      var max = parseFloat(el.getAttribute("data-max")) || 400;
+      var sonda = el.cloneNode(true);
+      sonda.style.cssText = "position:absolute;left:0;top:0;visibility:hidden;display:inline-block;width:auto;margin:0;white-space:nowrap;font-size:100px";
+      bloco.appendChild(sonda);
+      var nat = sonda.getBoundingClientRect().width;
+      bloco.removeChild(sonda);
+      if (!nat) continue;
+      el.style.fontSize = Math.min(max, Math.floor(100 * larg / nat * 0.99 * 10) / 10) + "px";
+    }
+    bloco.classList.add("pronto");
+  }
+}
+var quadro = 0;
+function ajustarLogo(){ cancelAnimationFrame(quadro); quadro = requestAnimationFrame(ajustar); }
+ajustar();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustar);
+window.addEventListener("load", ajustar);
+window.addEventListener("resize", ajustarLogo);
+
+/* cenas: marcar as que são a realidade */
+var cenas = $("cenas"), veredito = $("veredito"), dorN = $("dor-n"), dorMsg = $("dor-msg");
+var MSG = [
+  "Toque nas situações que são a sua realidade hoje.",
+  "Uma já acende o alerta. Veja se mais alguma é a sua.",
+  "Então o problema da sua estética não é falta de cliente. É falta de estrutura."
+];
+function contar(){
+  var caixas = cenas.querySelectorAll('input[type="checkbox"]'), n = 0;
+  for (var i = 0; i < caixas.length; i++) {
+    caixas[i].parentNode.classList.toggle("marcada", caixas[i].checked);
+    if (caixas[i].checked) n++;
+  }
+  dorN.textContent = n;
+  dorMsg.textContent = MSG[Math.min(n, 2)];
+  veredito.classList.toggle("aceso", n >= 2);
+}
+cenas.addEventListener("change", contar);
+window.addEventListener("pageshow", contar);
+contar();
+
+/* 50/50: tenda x salão */
+var cmp = $("compare"), rng = $("compareRange"), tocou = false;
+function pos(v){ cmp.style.setProperty("--pos", v + "%"); }
+rng.addEventListener("input", function(){ tocou = true; pos(rng.value); });
+if ("IntersectionObserver" in window && !reduz) {
+  var olheiro = new IntersectionObserver(function(es){
+    if (!es[0].isIntersecting || tocou) return;
+    olheiro.disconnect();
+    var t0 = 0;
+    function passo(ts){
+      if (tocou) return;
+      if (!t0) t0 = ts;
+      var p = (ts - t0) / 1700;
+      if (p >= 1) { pos(50); return; }
+      pos((50 + Math.sin(p * Math.PI * 2) * 13 * (1 - p * 0.25)).toFixed(1));
+      requestAnimationFrame(passo);
+    }
+    requestAnimationFrame(passo);
+  }, {threshold: 0.6});
+  olheiro.observe(cmp);
+}
+
+/* barra fixa do celular some quando o diagnóstico está na tela */
+var barra = $("barra");
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(function(es){ barra.classList.toggle("some", es[0].isIntersecting); }, {threshold: 0.12}).observe($("diagnostico"));
+}
+
+/* ---------- diagnóstico ---------- */
+var LINKS = {
+  lavacao:"https://chk.eduzz.com/39ZRJZ8DWE",
+  pos:"https://pay.kiwify.com.br/Ld94sTN",
+  precificacao:"https://pay.kiwify.com.br/pNGdkfZ",
+  vendas:"https://pay.kiwify.com.br/ENUY43M",
+  gestao:"https://pay.kiwify.com.br/Q0XIQy5",
+  gravada:"https://pay.kiwify.com.br/F1B1kPb"
+};
+var PRODUCTS = {
+  lavacao:{name:"Lavação que Dá Lucro", nivel:1, etapa:"Começando", desc:"Aprenda a ter mais lucro nas suas lavagens, aumentando o ticket médio e ficando atento a oportunidades que estão todos os dias na sua estética e você não vê."},
+  precificacao:{name:"Curso de Precificação", nivel:2, etapa:"Dor específica", desc:"Custo hora e carga operacional: descubra por que você fatura alto e sobra pouco."},
+  vendas:{name:"Curso de Vendas e Canais de Aquisição", nivel:2, etapa:"Dor específica", desc:"Atendimento, upsell, metas e os canais pra atrair o cliente certo."},
+  gestao:{name:"Curso de Gestão de Estética Automotiva", nivel:2, etapa:"Dor específica", desc:"Financeiro, processos e checklist pra tirar o dono do operacional."},
+  pos:{name:"Curso de Posicionamento", nivel:2, etapa:"Dor específica", desc:"Espaço, Instagram e experiência do cliente pra parar de competir por preço e cobrar como premium."},
+  gravada:{name:"Formação Domínio Gravada", nivel:3, etapa:"Estruturando", desc:"A metodologia completa da Luana e do Marciano, que os fez faturar mais de 1 milhão no ano, disponibilizada em aulas gravadas para você assistir e aplicar na sua estética."},
+  mentoria:{name:"Formação Domínio + Mesa do Conselho", nivel:4, etapa:"Crescendo", desc:"O método completo mais 4 encontros ao vivo por mês com Luana, Marciano e Thiago pra resolver as dúvidas da sua operação e destravar de vez seu faturamento."},
+  plano:{name:"Plano de Ação", nivel:5, etapa:"Virada", desc:"Diagnóstico 1:1 personalizado para o seu negócio. Se você vai investir em uma estrutura do zero e deseja ter um acompanhamento de perto da Luana e do Marciano, aplicando estratégias para ter lucro desde o primeiro mês, ou se você já está há anos no mercado, sente que sua operação está travada e quer um plano de ação, esse é o melhor caminho."}
+};
+var LABELS = {
+  momento:{operando:"Já tem negócio rodando", investidor:"Decidindo entrar no mercado", aprender:"Quer aprender antes de decidir"},
+  carros:{lt20:"Até 20/mês", f20_50:"20–50/mês", f50_80:"50–80/mês", f80_100:"80–100/mês", gt100:"Mais de 100/mês"},
+  equipe:{solo:"Só eu", t2_3:"2–3 pessoas", t4_7:"4–7 pessoas", t8:"8+ pessoas"},
+  servico:{lavagem:"Lavagem", polimento:"Polimento", higienizacao:"Higienização interna", vitrificacao:"Vitrificação", ppf:"PPF", outro:"Outro"},
+  valor:{le100:"Até R$100", f100_300:"R$100–300", f300_700:"R$300–700", f700_1000:"R$700–1.000", f1000_3000:"R$1.000–3.000", gt3000:"Acima de R$3.000"},
+  dor:{margem:"Margem / precificação", comercial:"Vendas e comercial", gestao:"Gestão e operação", posicionamento:"Cobrar mais caro / ser visto como premium", naosei:"Não sei por onde começar"},
+  necessidade:{aprender:"Aprender no meu ritmo", acompanhamento:"Acompanhamento próximo pra implementar", diagnostico:"Diagnóstico profundo e plano de virada"},
+  capital:{nenhum:"Não tenho disponível agora", le1500:"Até R$1.500", f1500_5000:"R$1.500–5.000", f5000_15000:"R$5.000–15.000", gt15000:"Acima de R$15.000"}
+};
+var MID = {
+  carros:{lt20:10, f20_50:35, f50_80:65, f80_100:90, gt100:130},
+  valor:{le100:70, f100_300:200, f300_700:500, f700_1000:850, f1000_3000:2000, gt3000:4000}
+};
+var WHY_DOR = {
+  margem:"Você apontou margem e precificação como maior dor. Custo hora e preço certo são a base do método.",
+  comercial:"Você apontou vendas e comercial. Atendimento no WhatsApp, upsell e metas estão no centro do caminho.",
+  gestao:"Você apontou gestão e operação. Processos, checklist e financeiro são o que tira o dono do operacional.",
+  posicionamento:"Você quer cobrar mais caro e ser visto como premium. Espaço, Instagram e experiência do cliente mudam o valor que o cliente enxerga.",
+  naosei:"Você ainda não sabe por onde começar. O caminho completo te dá a ordem certa, um pilar de cada vez."
+};
+var WHY_NEED = {
+  aprender:"Você prefere aprender no seu ritmo.",
+  acompanhamento:"Você quer acompanhamento próximo. Na Mesa do Conselho você leva as dúvidas da sua estética ao vivo.",
+  diagnostico:"Você quer um diagnóstico profundo. O Plano de Ação é construído 1:1 a partir dos gargalos do seu negócio."
+};
+/* página de venda própria (fora do site) */
+var PAGINA = { lavacao:"https://lavacaoquedalucro.lovable.app/" };
+/* mini página de venda dentro do resultado */
+var MOD_INTRO = ["Boas-vindas e introdução", ["Quem são Luana e Marciano","História da Aspecto e da Domínio","O mercado da estética automotiva","O que realmente faz uma estética crescer"]];
+var MOD_POS = ["Posicionamento: espaço físico e digital", ["Introdução à formação","Como nasce o dono de estética automotiva","Os maiores erros da estética automotiva","Espaço e valor percebido","Experiência do cliente","Feed e stories do Instagram","Funil de conteúdos","Iceberg de conteúdos","Como filmar","Essência dos conteúdos Aspecto","Marketing e Instagram","WhatsApp Business","Como editar vídeos no CapCut no celular","Editando no CapCut usando o computador"]];
+var SALES = {
+  gestao:{
+    capa:"img/capa-gestao.webp", capaW:640, capaH:480,
+    promessa:"Formação completa de gestão pra donos de estética automotiva que querem organizar a empresa, vender mais e aumentar o lucro.",
+    meta:["Luana e Marciano","1h24 de aula","2 módulos","15 aulas"],
+    ganhos:[
+      "Organizar o financeiro da estética com a planilha de gestão financeira",
+      "Padronizar o atendimento presencial e o checklist de entrada e saída do carro",
+      "Montar os boxes de trabalho a partir da estrutura da Aspecto",
+      "Fazer a gestão do tempo da equipe e sair do operacional",
+      "Reduzir o custo de produto com o sistema de diluição"
+    ],
+    aberto:1,
+    modulos:[MOD_INTRO, ["Gestão, processos e organização", ["Gestão financeira","Planilha de gestão financeira","Processo de atendimento presencial","Conhecendo a estrutura Aspecto","Box de higienização e descontaminação","Box de lavagem técnica e manutenção de vitrificação","Box de preparação, martelinho de ouro e pintura","Checklist de entrada e saída","Experiência do cliente e fortalecimento da marca","Gestão de tempo","Sistema de diluição de produtos Foamtec"]]]
+  },
+  precificacao:{
+    capa:"img/capa-precificacao.webp", capaW:640, capaH:480,
+    promessa:"Precificação completa pra donos de estética automotiva que querem organizar a empresa, vender melhor e aumentar o lucro.",
+    meta:["Luana e Marciano","43 min de aula","2 módulos","6 aulas"],
+    ganhos:[
+      "Calcular o custo hora da sua estética",
+      "Precificar cada serviço a partir do custo real, e não pelo preço do concorrente",
+      "Entender a sua carga operacional e quantos carros cabem por dia com lucro",
+      "Descobrir por que você fatura alto e sobra pouco no fim do mês"
+    ],
+    aberto:1,
+    modulos:[MOD_INTRO, ["Precificação de tempo e custo hora", ["Como calcular custo hora e precificar corretamente","Entenda sobre carga operacional"]]]
+  },
+  pos:{
+    capa:"img/capa-pos.webp", capaW:640, capaH:640,
+    promessa:"Aprenda a se posicionar e a atrair os clientes certos pra sua estética automotiva.",
+    meta:["Luana e Marciano","2h51 de aula","2 módulos","18 aulas"],
+    ganhos:[
+      "Usar o espaço físico pra aumentar o valor que o cliente enxerga no seu serviço",
+      "Criar uma experiência do cliente que justifica cobrar mais caro",
+      "Evitar os erros que fazem a estética competir por preço",
+      "Montar feed, stories e um funil de conteúdos que atraem o cliente certo",
+      "Filmar e editar seus vídeos no CapCut, no celular ou no computador",
+      "Organizar o atendimento com o WhatsApp Business"
+    ],
+    aberto:1,
+    modulos:[MOD_INTRO, MOD_POS]
+  },
+  vendas:{
+    capa:"img/capa-vendas.webp", capaW:640, capaH:378, aberto:2,
+    promessa:"Aprenda a atrair o cliente certo e vender mais na sua estética automotiva.",
+    meta:["Luana e Marciano","5h de aula","4 módulos","35 aulas"],
+    ganhos:[
+      "Atender no WhatsApp e quebrar objeções sem baixar o preço",
+      "Fazer upsell na prática e vender mais pro mesmo carro",
+      "Converter mais no atendimento presencial, com apresentação em vídeo na TV",
+      "Montar Instagram, feed e stories que atraem o cliente certo",
+      "Escolher os canais de aquisição: Meta Ads, Google Ads, Google Meu Negócio, influenciadores e CRM"
+    ],
+    modulos:[
+      MOD_INTRO,
+      MOD_POS,
+      ["Atendimento, vendas e metas", ["Vendas","Atendimento no WhatsApp","Upsell na prática","Como atender no espaço físico e converter mais vendas","Apresentação em vídeo na TV","Estratégias de vendas","3 motivos pro cliente não comprar","Upsell na prática 2","Identificando oportunidades","Quebrando objeções no WhatsApp"]],
+      ["Canais de aquisição de cliente", ["Canais de aquisição de clientes","Meta Ads (Facebook, Instagram e WhatsApp)","Google Ads","Google Meu Negócio","Instagram","Influenciadores","CRM"]]
+    ]
+  }
+};
+/* provas reais por curso: prints com nome e foto borrados, falas sem nome */
+var PROVAS = {
+  vendas:{
+    prints:[["vendas-strada",640,570,"Strada que veio pra lavagem de R$170 fechou higienização de R$2.000"],["vendas-onix",640,313,"Ônix de R$150 fechou blindagem de R$2.268"],["vendas-490",640,292,"Pacote de R$490 fechado em R$1.200 com vendas agregadas"],["vendas-170",640,424,"Lavagem de R$170 fechada por R$350 com serviço agregado"]],
+    falas:[["Às vezes eu ficava quatro meses sem vender um polimento. No mês passado fiz cinco serviços high ticket, um por semana.","Mentorado da Domínio"]]
+  },
+  pos:{
+    prints:[["pos-mt03",640,302,"Vitrificação de R$1.200 numa moto, com cliente que chegou pelo vídeo no Instagram"],["pos-990",640,1187,"Polimento de R$990 que saiu a R$1.890 com vitrificação"]],
+    falas:[["A gente deu uma melhorada na loja e eu passava o valor percebido. Falei o valor, R$3.090, e a cliente respondeu: pode passar o cartão.","Mentorado da Domínio, que cobrava R$80 na lavagem"],["Parece que a minha agenda está mais cheia agora do que antes, quando eu cobrava barato.","Mesmo mentorado, um mês depois"]]
+  },
+  precificacao:{
+    prints:[["prec-detalhada",610,285,"Lavagem que virou detalhada de R$300 depois de precificar certo"],["prec-120",640,241,"Dois carros que começaram com R$120 cada e fecharam R$850"]],
+    falas:[["Depois que eu levantei todo o custo da loja, vi que estava levando prejuízo. Eu estava pagando pra trabalhar. Tinha três funcionários, hoje tenho dois, e não fez diferença nas vendas.","Aluno do curso, há 3 anos no mercado"],["Eu cobrava R$80 pra lavar o carro. No mês passado fiz R$5 mil a mais que o meu melhor mês e lavei 40 carros a menos.","Mentorado da Domínio"],["Eu fazia 250 carros faturando R$40 mil. Cinco meses depois, com 118 carros, faturamos R$70 mil.","Mentorado da Domínio"]]
+  },
+  gestao:{
+    prints:[["gestao-meta",640,296,"Três vitrificações e uma higienização em um dia, meta da semana garantida"]],
+    falas:[["Hoje a gente tem previsibilidade na agenda. A semana está fechada e já temos três dias da semana que vem fechados.","Mentorado que mudou todos os processos espelhado na Aspecto"],["Trabalhava, lavava carro e cadê o dinheiro? Esses meses sobrou dinheiro pra colocar no caixa, que era uma coisa que não tinha.","Mentorada da Domínio"],["Trabalhando menos, a gente faturou os R$20 mil que eu precisava. Deu R$22 mil e pouco.","Mentorado da Domínio, no primeiro mês de acompanhamento"]]
+  }
+};
+/* baixa capa e prints do curso indicado enquanto o lead preenche o contato */
+var jaBaixou = {};
+function preCarregar(key){
+  if (jaBaixou[key]) return; jaBaixou[key] = true;
+  var urls = [];
+  if (SALES[key]) urls.push(SALES[key].capa);
+  if (PROVAS[key]) PROVAS[key].prints.forEach(function(x){ urls.push("img/provas/" + x[0] + ".webp"); });
+  urls.forEach(function(u){ var im = new Image(); im.decoding = "async"; im.src = u; });
+}
+function provasHtml(key){
+  var p = PROVAS[key];
+  if (!p) return '<div class="vt-prova"><img src="img/feedback.webp" alt="Print de conversa no WhatsApp com depoimento de mentorados da Domínio" loading="lazy" width="518" height="640"><div><blockquote>“Fechamos o mês com muito menos carros e ainda bateu um mês bom nosso.”</blockquote><p>Mentorados da Domínio, depois de aplicar o método. É o mesmo método que leva a Aspecto a mais de R$1 milhão por ano numa cidade de 30 mil habitantes.</p></div></div>';
+  return '<div><h4 class="vt-h">Quem já aplicou</h4>'
+    + '<div class="vt-prints" tabindex="0" aria-label="Prints de alunos e mentorados, role para o lado">' + p.prints.map(function(x){ return '<figure><img src="img/provas/' + x[0] + '.webp" alt="' + x[3] + '" decoding="async" width="' + x[1] + '" height="' + x[2] + '"></figure>'; }).join("") + '</div>'
+    + p.falas.map(function(f){ return '<blockquote class="vt-fala"><p>“' + f[0] + '”</p><cite>' + f[1] + '</cite></blockquote>'; }).join("")
+    + '<p class="vt-nota">Prints e falas reais de alunos e mentorados da Domínio. Nomes e fotos ocultados.</p></div>';
+}
+function cenario(){
+  var c = [];
+  if (isOp(answers)) {
+    if (answers.carros) c.push(["Carros por mês", LABELS.carros[answers.carros].replace("/mês","")]);
+    if (answers.servico) c.push(["Mais vende", LABELS.servico[answers.servico] + (answers.valor ? ", " + LABELS.valor[answers.valor].replace(/^Até/,"até").replace(/^Acima/,"acima") : "")]);
+    if (answers.equipe) c.push(["Equipe", LABELS.equipe[answers.equipe]]);
+  } else if (answers.momento) c.push(["Momento", LABELS.momento[answers.momento]]);
+  if (answers.dor) c.push(["Maior dor", LABELS.dor[answers.dor]]);
+  return c;
+}
+function vitrine(key){
+  var s = SALES[key]; if (!s) return "";
+  var h = '<div class="vitrine">'
+    + '<img class="vt-capa' + (s.capaW===s.capaH ? " quadrada" : "") + '" src="' + s.capa + '" alt="Capa do curso ' + PRODUCTS[key].name + '" width="' + s.capaW + '" height="' + s.capaH + '">'
+    + '<p>' + s.promessa + '</p>'
+    + '<p class="vt-meta">' + s.meta.map(function(m){ return "<span>" + m + "</span>"; }).join("") + '</p>';
+  var cn = cenario();
+  if (cn.length) h += '<div><h4 class="vt-h">O seu cenário hoje</h4><dl class="vt-cena">' + cn.map(function(x){ return "<div><dt>" + x[0] + "</dt><dd>" + x[1] + "</dd></div>"; }).join("") + '</dl></div>';
+  h += '<div><h4 class="vt-h">O que você vai aplicar</h4><ul class="vt-ganhos">' + s.ganhos.map(function(g){ return "<li><span>" + g + "</span></li>"; }).join("") + '</ul></div>';
+  h += '<div><h4 class="vt-h">Conteúdo do curso</h4>';
+  s.modulos.forEach(function(m, n){
+    h += '<details class="vt-mod"' + (n===s.aberto ? " open" : "") + '><summary><b>' + (n+1) + '</b><span>' + m[0] + '</span><small>' + m[1].length + ' aulas</small></summary><ol>' + m[1].map(function(a){ return "<li>" + a + "</li>"; }).join("") + '</ol></details>';
+  });
+  h += '</div>'
+    + provasHtml(key)
+    + '<div class="vt-garantia"><strong>7</strong><p><b>Garantia de 7 dias.</b> Assista, aplique e, se não for pra você, peça o reembolso dentro de 7 dias.</p></div>'
+    + '</div>';
+  return h;
+}
+var CORTE_SDR = 15000;
+var WHY_CURSO = "Pelo momento da sua estética hoje, o melhor primeiro passo é um curso focado. Quando a operação crescer, a mentoria é o próximo degrau.";
+function dorToCurso(d){ return d==="margem" ? "precificacao" : d==="comercial" ? "vendas" : d==="gestao" ? "gestao" : d==="posicionamento" ? "pos" : null; }
+function estimado(a){ return (a.momento==="operando" && a.carros && a.valor) ? MID.carros[a.carros] * MID.valor[a.valor] : null; }
+function recommend(a){
+  var cap = a.capital, est = estimado(a);
+  var capSdr = cap==="f1500_5000" || cap==="f5000_15000" || cap==="gt15000";
+  var capPlano = cap==="f5000_15000" || cap==="gt15000";
+  var porDor = [WHY_DOR[a.dor], WHY_CURSO];
+  var porNec = [WHY_DOR[a.dor], WHY_NEED[a.necessidade]];
+  if (a.momento==="operando") {
+    if (capSdr && est >= CORTE_SDR) {
+      var plano = cap==="gt15000" || (capPlano && a.necessidade==="diagnostico");
+      return {key: plano ? "plano" : "mentoria", tier:"team", motivo:"faturamento e capital no perfil", why: porNec};
+    }
+    if (a.servico==="lavagem" && a.valor==="le100") {
+      if (a.carros!=="lt20" && a.carros!=="f20_50") return {key:"vendas", tier:"self", motivo:"lavagem com volume alto e ticket baixo", why:["Você já tem volume de carros. O que falta é transformar esse volume em vendas maiores, com upsell e atendimento.", WHY_CURSO]};
+      return {key:"lavacao", tier:"self", motivo:"lavagem com ticket baixo", why:["Sua estética vive de lavagem com ticket baixo. O primeiro passo é tirar mais lucro de cada carro que já entra.", WHY_CURSO]};
+    }
+    var c = dorToCurso(a.dor);
+    if (c) return {key:c, tier:"self", motivo:"curso pela dor", why:porDor};
+    return {key: cap==="nenhum" ? "lavacao" : "gravada", tier:"self", motivo:"não sabe por onde começar", why:porDor};
+  }
+  if (a.momento==="investidor" && capPlano) return {key:"plano", tier:"team", motivo:"investidor com capital", why:["Você vai investir numa estética e tem capital pra isso. O Plano de Ação monta a operação com você pra dar lucro desde o primeiro mês.", WHY_NEED[a.necessidade]]};
+  return {key: cap==="nenhum" ? "lavacao" : "gravada", tier:"self", motivo:"ainda sem estética rodando", why:["Antes de investir pesado, vale conhecer o método completo e entender como uma estética lucrativa funciona por dentro.", "Quando a sua operação estiver rodando, a mentoria é o próximo degrau."]};
+}
+function isOp(a){ return a.momento==="operando"; }
+var STEPS = [
+  {id:"momento", title:"Qual é o seu momento hoje?", options:[["operando","Já tenho uma estética rodando"],["investidor","Estou decidindo entrar nesse mercado"],["aprender","Quero aprender antes de decidir"]]},
+  {id:"carros", when:isOp, title:"Quantos carros você atende em média por mês?", options:[["lt20","Até 20"],["f20_50","20 a 50"],["f50_80","50 a 80"],["f80_100","80 a 100"],["gt100","Mais de 100"]]},
+  {id:"equipe", when:isOp, title:"Quantas pessoas trabalham na estética, contando com você?", options:[["solo","Só eu"],["t2_3","2 a 3 pessoas"],["t4_7","4 a 7 pessoas"],["t8","8 ou mais"]]},
+  {id:"servico", when:isOp, title:"Qual serviço mais vende hoje?", options:[["lavagem","Lavagem"],["polimento","Polimento"],["higienizacao","Higienização interna"],["vitrificacao","Vitrificação"],["ppf","PPF"],["outro","Outro"]]},
+  {id:"valor", when:isOp, title:"Quanto você cobra, em média, por esse serviço?", options:[["le100","Até R$100"],["f100_300","R$100 a R$300"],["f300_700","R$300 a R$700"],["f700_1000","R$700 a R$1.000"],["f1000_3000","R$1.000 a R$3.000"],["gt3000","Acima de R$3.000"]]},
+  {id:"dor", title:function(a){ return isOp(a) ? "Qual é a sua maior dor hoje?" : "Qual é a sua maior preocupação hoje?"; }, options:[["margem","Margem e precificação"],["comercial","Vendas e comercial"],["gestao","Gestão e operação"],["posicionamento","Cobrar mais caro / ser visto como premium"],["naosei","Não sei por onde começar"]]},
+  {id:"necessidade", title:"O que você mais precisa agora?", options:[["aprender","Aprender o método no meu ritmo"],["acompanhamento","Acompanhamento próximo pra implementar"],["diagnostico","Um diagnóstico profundo e um plano de virada"]]},
+  {id:"capital", title:"Hoje você tem capital ou limite de cartão disponível pra investir no seu negócio?", options:[["nenhum","Não tenho disponível agora"],["le1500","Até R$1.500"],["f1500_5000","R$1.500 a R$5.000"],["f5000_15000","R$5.000 a R$15.000"],["gt15000","Acima de R$15.000"]]},
+  {id:"contato", type:"contact", title:"Pronto! Pra onde mandamos o seu resultado?"}
+];
+var BARRAS = ["M11 120 54 99 85 218H35Z","M108 71 153 49 173 218H125Z","M216 18 238 6 260 18V218H216Z","M323 49 368 71 351 218H303Z","M422 99 465 120 441 218H391Z"];
+function coroaAnim(n){
+  var s = '<svg class="coroa-anim" viewBox="0 0 476 270" aria-hidden="true"><path d="M35 218H441L429 265H47Z" fill="url(#ouro)"/>';
+  for (var k = 0; k < 5; k++) {
+    s += '<path d="' + BARRAS[k] + '" fill="rgba(243,245,247,.14)"/>';
+    if (k < n) s += '<path class="acende" style="animation-delay:' + (0.2 + k * 0.14).toFixed(2) + 's" d="' + BARRAS[k] + '" fill="url(#ouro)"/>';
+  }
+  return s + "</svg>";
+}
+
+var caixa = $("quiz"), passos = $("passos");
+var answers = {}, currentId = "momento", finished = false;
+try { var sv = JSON.parse(localStorage.getItem("dominio-quiz-v2") || "null"); if (sv && sv.answers) answers = sv.answers; } catch(e) {}
+function persist(){ try { localStorage.setItem("dominio-quiz-v2", JSON.stringify({answers:answers})); } catch(e) {} }
+function visible(){ return STEPS.filter(function(s){ return !s.when || s.when(answers); }); }
+function titleOf(s){ return typeof s.title==="function" ? s.title(answers) : s.title; }
+function idxOf(id){ var v = visible(); for (var i = 0; i < v.length; i++) if (v[i].id === id) return i; return -1; }
+function next(){ var v = visible(), i = idxOf(currentId); if (i+1 < v.length) { currentId = v[i+1].id; } else { finished = true; } render(true); }
+function prev(){ var v = visible(), i = idxOf(currentId); if (i > 0) { currentId = v[i-1].id; render(true); } }
+function ticket(){ return (isOp(answers) && answers.carros && answers.valor) ? MID.carros[answers.carros] * MID.valor[answers.valor] : null; }
+function payload(rec){
+  return {
+    lead:{nome:answers.nome||"", whatsapp:answers.whatsapp||"", instagram:answers.instagram||""},
+    respostas:{momento:LABELS.momento[answers.momento]||"", carros:LABELS.carros[answers.carros]||"-", equipe:LABELS.equipe[answers.equipe]||"-", servico:LABELS.servico[answers.servico]||"-", valor_servico:LABELS.valor[answers.valor]||"-", dor:LABELS.dor[answers.dor]||"", necessidade:LABELS.necessidade[answers.necessidade]||"", capital_disponivel:LABELS.capital[answers.capital]||""},
+    ticket_estimado_interno: ticket(),
+    produto_recomendado: PRODUCTS[rec.key].name,
+    destino: rec.tier==="team" ? "time_comercial" : "autoatendimento",
+    motivo_roteamento: rec.motivo
+  };
+}
+function segs(v, i, fim){
+  var s = '<div class="seg" role="img" aria-label="' + (fim ? "Diagnóstico concluído" : "Pergunta " + (i+1) + " de " + v.length) + '">';
+  for (var k = 0; k < v.length; k++) s += '<i class="' + (fim || k < i ? "ok" : (k === i ? "agora" : "")) + '"></i>';
+  return s + "</div>";
+}
+function naTela(){
+  var r = caixa.getBoundingClientRect();
+  if (r.top < 70 || r.top > window.innerHeight * 0.5) caixa.scrollIntoView({behavior: reduz ? "auto" : "smooth", block: "start"});
+}
+function render(foco){
+  var v = visible(), i = Math.max(0, idxOf(currentId));
+  if (finished) {
+    var rec = recommend(answers), p = PRODUCTS[rec.key], first = (answers.nome||"").split(" ")[0];
+    var cta = rec.tier==="team"
+      ? '<p class="enviado">✓ Sua ficha foi enviada pro time da Domínio.</p>'
+        + '<p class="numero">Nosso time vai chamar você no WhatsApp que você informou, já com as suas respostas em mãos. Fique de olho nas mensagens.</p>'
+      : PAGINA[rec.key]
+        ? '<a class="btn largo" target="_blank" rel="noopener" href="' + PAGINA[rec.key] + '">Conhecer o curso</a>'
+        : '<a class="btn largo" target="_blank" rel="noopener" href="' + LINKS[rec.key] + '">Quero esse curso</a>';
+    var vt = rec.tier==="self" ? vitrine(rec.key) : "";
+    if (vt) cta = vt + '<a class="btn largo" target="_blank" rel="noopener" href="' + LINKS[rec.key] + '">Quero começar agora</a>';
+    passos.innerHTML = '<div class="passo laudo">' + segs(v, v.length, true)
+      + '<div class="laudo-topo">' + coroaAnim(p.nivel) + '<div><p class="q-num">Resultado · etapa ' + p.nivel + ' de 5 · ' + p.etapa + '</p><p class="laudo-para">' + (first ? esc(first) + ", seu" : "Seu") + ' próximo passo é</p></div></div>'
+      + '<h3 class="laudo-prod" tabindex="-1">' + p.name + '</h3>'
+
+      + '<p class="laudo-desc">' + p.desc + '</p>'
+      + '<ul class="porque"><li><span>' + rec.why[0] + '</span></li><li><span>' + rec.why[1] + '</span></li></ul>'
+      + cta
+      + '<button type="button" class="refazer" id="q-refazer">Refazer o diagnóstico</button>'
+      + '<details class="interno"><summary>Prévia interna: dados que vão pro n8n</summary><pre>' + esc(JSON.stringify(payload(rec), null, 2)) + '</pre></details>'
+      + '</div>';
+    $("q-refazer").onclick = function(){ answers = {}; currentId = "momento"; finished = false; try { localStorage.removeItem("dominio-quiz-v2"); } catch(e) {} render(true); };
+    if (foco) { var r = passos.querySelector(".laudo-prod"); if (r) r.focus({preventScroll:true}); naTela(); }
+    return;
+  }
+  var s = v[i];
+  var cabeca = segs(v, i, false) + '<p class="q-num">' + (s.type === "contact" ? "Último passo" : "Pergunta " + (i+1) + " de " + (answers.momento ? v.length - 1 : 8)) + '</p><h3 class="q-tit" tabindex="-1">' + titleOf(s) + '</h3>';
+  var volta = i > 0 ? '<button type="button" class="voltar" id="q-voltar">← Voltar</button>' : '<span></span>';
+  if (s.type === "contact") {
+    try { var pre = recommend(answers); if (pre.tier === "self") preCarregar(pre.key); } catch(e) {}
+    passos.innerHTML = '<div class="passo">' + cabeca
+      + '<div class="campo"><label for="q-nome">Seu nome</label><input id="q-nome" type="text" autocomplete="name" value="' + esc(answers.nome||"") + '"></div>'
+      + '<div class="campo"><label for="q-whatsapp">Seu WhatsApp</label><input id="q-whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(48) 9 9999-9999" value="' + esc(answers.whatsapp||"") + '"></div>'
+      + '<div class="campo"><label for="q-instagram">@ do Instagram da estética (opcional)</label><input id="q-instagram" type="text" autocapitalize="none" placeholder="@suaestetica" value="' + esc(answers.instagram||"") + '"></div>'
+      + '<div class="q-nav">' + volta + '<button type="button" class="btn" id="q-ver">Ver meu resultado</button></div></div>';
+    $("q-ver").onclick = function(){
+      var n = $("q-nome").value.trim(), z = $("q-whatsapp").value.trim(), ig = $("q-instagram").value.trim();
+      var velho = passos.querySelector(".erro"); if (velho) velho.parentNode.removeChild(velho);
+      if (!n || z.replace(/\D/g,"").length < 10) {
+        var er = document.createElement("p"); er.className = "erro"; er.setAttribute("role","alert");
+        er.textContent = "Preencha seu nome e um WhatsApp com DDD pra ver o resultado.";
+        passos.querySelector(".passo").insertBefore(er, passos.querySelector(".q-nav")); return;
+      }
+      answers.nome = n; answers.whatsapp = z; answers.instagram = ig; persist(); finished = true; render(true);
+    };
+  } else {
+    var html = '<div class="passo">' + cabeca + '<div class="opcs">';
+    for (var k = 0; k < s.options.length; k++) {
+      html += '<button type="button" class="opc" data-v="' + s.options[k][0] + '" aria-pressed="' + (answers[s.id]===s.options[k][0]) + '"><span class="letra" aria-hidden="true">' + "ABCDEF".charAt(k) + '</span><span>' + s.options[k][1] + '</span></button>';
+    }
+    passos.innerHTML = html + '</div><div class="q-nav">' + volta + '<span></span></div></div>';
+    var bs = passos.querySelectorAll(".opc");
+    for (var j = 0; j < bs.length; j++) {
+      bs[j].onclick = function(){
+        var eu = this; answers[s.id] = eu.getAttribute("data-v"); persist();
+        for (var x = 0; x < bs.length; x++) bs[x].setAttribute("aria-pressed", bs[x] === eu);
+        setTimeout(next, 210);
+      };
+    }
+  }
+  var vb = $("q-voltar"); if (vb) vb.onclick = prev;
+  if (foco) { var t = passos.querySelector(".q-tit"); if (t) t.focus({preventScroll:true}); naTela(); }
+}
+caixa.addEventListener("keydown", function(e){
+  if (finished || e.ctrlKey || e.metaKey || e.altKey) return;
+  var alvo = e.target;
+  if (alvo && (alvo.tagName === "INPUT" || alvo.tagName === "TEXTAREA")) return;
+  var tecla = (e.key || "").toUpperCase();
+  if (tecla.length !== 1) return;
+  var qual = "ABCDEF".indexOf(tecla), bs = passos.querySelectorAll(".opc");
+  if (qual > -1 && bs[qual]) { e.preventDefault(); bs[qual].click(); }
+});
+render(false);
+})();
+</script>
+
+</html>
