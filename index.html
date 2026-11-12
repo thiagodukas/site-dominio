@@ -1173,7 +1173,21 @@ function persist(){ try { localStorage.setItem("dominio-quiz-v2", JSON.stringify
 function visible(){ return STEPS.filter(function(s){ return !s.when || s.when(answers); }); }
 function titleOf(s){ return typeof s.title==="function" ? s.title(answers) : s.title; }
 function idxOf(id){ var v = visible(); for (var i = 0; i < v.length; i++) if (v[i].id === id) return i; return -1; }
-function next(){ var v = visible(), i = idxOf(currentId); if (i+1 < v.length) { currentId = v[i+1].id; } else { finished = true; } render(true); }
+function track(ev, data){ try { var o = {event: ev}; for (var k in data) o[k] = data[k]; (window.dataLayer = window.dataLayer || []).push(o); } catch(e) {} }
+var iniciou = false;
+function next(){
+  var v = visible(), i = idxOf(currentId);
+  if (!iniciou) { iniciou = true; track("diagnostico_inicio", {}); }
+  track("diagnostico_etapa", {etapa: currentId, etapa_numero: i + 1, etapa_total: v.length});
+  if (i+1 < v.length) { currentId = v[i+1].id; } else { concluir(); return; }
+  render(true);
+}
+function concluir(){
+  finished = true;
+  try { var r = recommend(answers); track("diagnostico_concluido", {destino: r.tier==="team" ? "time_comercial" : "curso", produto: r.key, produto_nome: PRODUCTS[r.key].name}); if (r.tier==="team") track("lead_qualificado", {produto: r.key, produto_nome: PRODUCTS[r.key].name}); } catch(e) {}
+  render(true);
+}
+passos.addEventListener("click", function(e){ var a = e.target.closest && e.target.closest("a.btn.largo"); if (!a || !finished) return; try { var r = recommend(answers); track("clique_checkout", {produto: r.key, produto_nome: PRODUCTS[r.key].name, link_destino: a.href}); } catch(err) {} });
 function prev(){ var v = visible(), i = idxOf(currentId); if (i > 0) { currentId = v[i-1].id; render(true); } }
 function ticket(){ return (isOp(answers) && answers.carros && answers.valor) ? MID.carros[answers.carros] * MID.valor[answers.valor] : null; }
 function payload(rec){
@@ -1216,7 +1230,7 @@ function render(foco){
       + cta
       + '<button type="button" class="refazer" id="q-refazer">Refazer o diagnóstico</button>'
       + '</div>';
-    $("q-refazer").onclick = function(){ answers = {}; currentId = "momento"; finished = false; try { localStorage.removeItem("dominio-quiz-v2"); } catch(e) {} render(true); };
+    $("q-refazer").onclick = function(){ answers = {}; currentId = "momento"; finished = false; iniciou = false; try { localStorage.removeItem("dominio-quiz-v2"); } catch(e) {} render(true); };
     if (foco) { var r = passos.querySelector(".laudo-prod"); if (r) r.focus({preventScroll:true}); naTela(); }
     return;
   }
@@ -1238,7 +1252,7 @@ function render(foco){
         er.textContent = "Preencha seu nome e um WhatsApp com DDD pra ver o resultado.";
         passos.querySelector(".passo").insertBefore(er, passos.querySelector(".q-nav")); return;
       }
-      answers.nome = n; answers.whatsapp = z; answers.instagram = ig; persist(); finished = true; render(true);
+      answers.nome = n; answers.whatsapp = z; answers.instagram = ig; persist(); track("diagnostico_etapa", {etapa: "contato", etapa_numero: visible().length, etapa_total: visible().length}); concluir();
     };
   } else {
     var html = '<div class="passo">' + cabeca + '<div class="opcs">';
