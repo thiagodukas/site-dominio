@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icones/coroa-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icones/coroa-192.png">
+<link rel="apple-touch-icon" href="/icones/apple-touch-icon.png">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5KJN68V5');</script>
+<!-- End Google Tag Manager -->
+<title>Manual de Entrega da Vitrificação · Domínio</title>
+<meta name="description" content="Modelo editável gratuito de Manual de Entrega e Conservação de Vitrificação: ficha de entrega, cura, lavagem, manutenções e termo de recebimento para a sua estética.">
+<meta property="og:title" content="Manual de Entrega e Conservação de Vitrificação">
+<meta property="og:description" content="Modelo editável para personalizar com a identidade da sua estética e entregar aos seus clientes. Download imediato em Word e PDF.">
+<meta property="og:image" content="/img/manual-vitrificacao/manual-aspecto.webp">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#070708">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500&display=swap">
+<link rel="preload" as="image" href="/img/manual-vitrificacao/manual-aspecto.webp" fetchpriority="high">
+<style>
+/* mesma identidade da página principal (index.html): tokens, crachá amarelo, títulos condensados, botão cortado em diagonal */
+:root{
+  --tinta:#070708;
+  --piso:#0f0f11;
+  --painel:#17171a;
+  --led:#f3f5f7;
+  --nevoa:#a4a7ae;
+  --linha:rgba(243,245,247,.13);
+  --amarelo:#ffc804;
+  --laranja:#fe9e04;
+  --amarelo-claro:#ffe760;
+  --carbono:#131006;
+  --f:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"Chivo Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --topo:68px;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--tinta);color:var(--led);font-family:var(--f);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+p,h1,h2{margin:0}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--amarelo);outline-offset:3px}
+
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:clamp(4px,2.2vw,32px)}
+
+.olho{display:flex;align-items:center;gap:12px;margin-bottom:22px;font-stretch:125%;font-weight:700;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amarelo)}
+.olho::before{content:"";flex:none;width:28px;height:3px;background:var(--amarelo)}
+.titulo{font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:clamp(2.35rem,5.4vw,4.4rem);line-height:.95;letter-spacing:-.004em;text-wrap:balance}
+.titulo em{font-style:normal;color:var(--amarelo)}
+.titulo.sub{font-size:clamp(2rem,4.2vw,3.4rem)}
+.lead{color:var(--nevoa);font-size:1.08rem;line-height:1.6;max-width:56ch;text-wrap:pretty}
+.lead + .lead{margin-top:14px}
+.lead strong{color:var(--led);font-weight:600}
+
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:19px 32px 18px 30px;border:0;background:none;color:var(--carbono);font-family:var(--f);font-stretch:112%;font-weight:800;font-size:.86rem;letter-spacing:.07em;line-height:1.2;text-transform:uppercase;text-decoration:none;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,var(--laranja) -10%,var(--amarelo) 42%,var(--amarelo-claro) 110%);clip-path:polygon(13px 0,100% 0,calc(100% - 13px) 100%,0 100%);transition:filter .2s}
+.btn::after{content:"\2193";font-stretch:100%;font-size:1.15em;line-height:1;transition:transform .2s}
+.btn.vai::after{content:"\2192"}
+.btn:focus-visible{outline:2px solid var(--led);outline-offset:4px}
+@media (hover:hover){
+  .btn:hover::before{filter:brightness(1.1)}
+  .btn:hover::after{transform:translateY(3px)}
+  .btn.vai:hover::after{transform:translateX(4px)}
+}
+.micro{font-family:var(--f-mono);font-size:.76rem;color:var(--nevoa);letter-spacing:.02em}
+
+/* topo */
+.topo{position:relative;z-index:5;border-bottom:1px solid var(--linha)}
+.topo-in{display:flex;align-items:center;height:var(--topo)}
+.marca img{height:40px;width:auto}
+
+/* seção 1: material gratuito */
+.s1{position:relative;overflow:hidden;padding-block:clamp(40px,4.4vw,64px) clamp(56px,8vw,112px)}
+.s1::before{content:"";position:absolute;top:-30%;right:-20%;width:min(900px,120vw);aspect-ratio:1;background:radial-gradient(closest-side,rgba(255,200,4,.16),rgba(255,200,4,.04) 55%,transparent);pointer-events:none}
+.s1-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(36px,6vw,88px);align-items:center}
+.s1 .titulo{margin-bottom:22px;font-size:clamp(2.35rem,4.4vw,3.6rem)}
+.lista{display:grid;gap:10px;margin:26px 0 30px}
+.lista li{display:flex;align-items:flex-start;gap:14px;font-size:1rem;line-height:1.45}
+.lista li::before{content:"";flex:none;width:20px;height:20px;margin-top:1px;background:var(--amarelo);clip-path:polygon(0 52%,14% 38%,38% 62%,86% 12%,100% 26%,38% 90%)}
+.acao{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+
+/* foto real do manual impresso (Aspecto) */
+.foto{position:relative;width:min(100%,420px);margin:0 auto;animation:surge .9s .18s cubic-bezier(.2,.7,.2,1) both}
+.foto-img{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 34px 70px -24px rgba(0,0,0,.9),0 0 0 1px rgba(255,200,4,.18)}
+.foto-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(7,7,8,.55));pointer-events:none}
+.foto-img img{width:100%;height:auto}
+.foto figcaption{position:absolute;left:-14px;bottom:9%;z-index:2;display:flex;flex-direction:column;gap:2px;padding:10px 14px 9px;background:var(--amarelo);color:var(--carbono);box-shadow:0 10px 24px -8px rgba(0,0,0,.7)}
+.foto figcaption b{font-stretch:125%;font-weight:800;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
+.foto figcaption span{font-size:.74rem;line-height:1.3}
+.olho .sep{color:var(--nevoa);font-weight:400}
+.botoes{display:flex;flex-wrap:wrap;gap:12px 14px}
+@media (min-width:861px){.botoes .btn{padding:17px 22px 16px 20px;font-size:.74rem;gap:9px}}
+.btn.sec{color:var(--led)}
+.btn.sec::before{background:transparent;box-shadow:inset 0 0 0 1.5px var(--amarelo);clip-path:none;border:1.5px solid var(--amarelo);transform:skewX(-11deg)}
+@media (hover:hover){.btn.sec:hover{color:var(--carbono)}.btn.sec:hover::before{background:var(--amarelo);filter:none}}
+/* mockup do PDF: duas folhas, a capa na frente */
+.mock{position:relative;width:min(100%,430px);margin-inline:auto;aspect-ratio:720/1018;perspective:1400px}
+.folha{position:absolute;inset:0;border-radius:4px;overflow:hidden;background:#fff;box-shadow:0 2px 0 rgba(255,255,255,.06) inset,0 30px 60px -18px rgba(0,0,0,.85),0 12px 24px -12px rgba(0,0,0,.6)}
+.folha img{width:100%;height:100%;object-fit:cover}
+.folha.tras{transform:translate(9%,-4%) rotate(5deg);filter:brightness(.62)}
+.folha.frente{transform:rotateY(-9deg) rotateX(3deg) rotate(-2.5deg);transform-origin:40% 50%}
+.folha.frente::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 32%,rgba(0,0,0,0) 70%,rgba(0,0,0,.12) 100%);pointer-events:none}
+.etiqueta{position:absolute;left:-14px;bottom:12%;z-index:2;padding:9px 14px 8px;background:var(--amarelo);color:var(--carbono);font-stretch:125%;font-weight:800;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 10px 24px -8px rgba(0,0,0,.7)}
+.etiqueta b{font-stretch:62%;font-size:1.5rem;letter-spacing:0;margin-right:6px;vertical-align:-2px}
+
+/* seção 2: curso de vendas */
+.s2{position:relative;background:var(--piso);border-top:1px solid var(--linha);padding-block:clamp(64px,9vw,128px)}
+.s2::before{content:"";position:absolute;top:-1px;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--laranja),var(--amarelo) 45%,var(--amarelo-claro))}
+.s2-in{max-width:860px}
+.s2 .titulo{margin-bottom:28px}
+.s2 .btn{margin-top:36px}
+.curso{color:var(--led);font-weight:700}
+
+/* rodapé */
+.rodape{padding-block:32px 36px;border-top:1px solid var(--linha);color:#82858d;font-size:.8rem}
+.rod-in{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 28px}
+.rodape img{height:38px;width:auto;opacity:.9}
+.rodape a{text-decoration:none}
+
+/* entrada suave */
+.sobe{animation:sobe .7s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.06s}.d2{animation-delay:.14s}.d3{animation-delay:.22s}.d4{animation-delay:.3s}
+@keyframes sobe{from{opacity:0;transform:translateY(14px)}}
+.mock{animation:surge .9s .18s cubic-bezier(.2,.7,.2,1) both}
+@keyframes surge{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.revela{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.revela.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.revela{opacity:1;transform:none}}
+
+/* celular: mockup acima do texto, botão largo */
+@media (max-width:860px){
+  .s1-grid{grid-template-columns:1fr}
+  .s1-mock{order:-1}
+  .s1{padding-top:32px}
+  .s1-grid{gap:30px}
+  .mock{width:min(50vw,210px);margin-inline:auto 0;margin-right:12%}
+  .etiqueta{left:-22px;padding:7px 11px 6px;font-size:.62rem}
+  .etiqueta b{font-size:1.25rem}
+  .foto{width:min(50vw,210px)}
+  .foto figcaption{left:-12px;bottom:6%;max-width:150px;padding:6px 9px 5px}
+  .foto figcaption b{font-size:.58rem}
+  .foto figcaption span{font-size:.64rem}
+  .botoes{flex-direction:column}
+  .acao{align-items:stretch}
+  .acao .micro{text-align:center}
+  .btn{width:100%}
+  .s1 .titulo{margin-bottom:20px}
+}
+@media (max-width:400px){
+  .btn{padding-inline:20px;font-size:.8rem}
+}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5KJN68V5"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header class="topo gut">
+  <div class="wrap topo-in">
+    <a class="marca" href="/" aria-label="Domínio, página inicial"><img src="/img/logo.webp" alt="Domínio" width="480" height="225"></a>
+  </div>
+</header>
+
+<main>
+<section class="s1 gut" aria-labelledby="t1">
+  <div class="wrap s1-grid">
+    <div class="s1-txt">
+      <p class="olho sobe"><span>Material gratuito <span class="sep">|</span> Modelo editável</span></p>
+      <h1 class="titulo sobe d1" id="t1">Eleve a percepção de valor da sua vitrificação <em>com uma entrega profissional.</em></h1>
+      <p class="lead sobe d2">A experiência do cliente não termina quando o serviço está pronto. A forma como você entrega o veículo também comunica o valor do seu trabalho.</p>
+      <p class="lead sobe d2">Disponibilizamos um modelo editável de Manual de Entrega e Conservação de Vitrificação, para você personalizar com a identidade da sua estética e entregar aos seus clientes.</p>
+      <ul class="lista sobe d3">
+        <li>Ficha de entrega do veículo.</li>
+        <li>Orientações sobre cura, lavagem e conservação.</li>
+        <li>Cronograma de manutenções recomendadas.</li>
+        <li>Termo de recebimento do cliente.</li>
+        <li>Modelo editável com a identidade da sua empresa.</li>
+      </ul>
+      <div class="acao sobe d4">
+        <div class="botoes">
+          <a class="btn baixar" id="baixar-docx" data-formato="docx" href="/materiais/manual-vitrificacao-modelo.docx" download="Manual-Entrega-Vitrificacao-Editavel.docx">Baixar manual editável</a>
+          <a class="btn sec baixar" id="baixar-pdf" data-formato="pdf" href="/materiais/manual-vitrificacao-exemplo.pdf" download="Manual-Entrega-Vitrificacao-Exemplo.pdf">Baixar versão em PDF</a>
+        </div>
+        <p class="micro">100% gratuito • Personalizável • Download imediato</p>
+      </div>
+    </div>
+    <div class="s1-mock">
+      <figure class="foto">
+        <div class="foto-img"><img src="/img/manual-vitrificacao/manual-aspecto.webp" alt="Manual de Entrega e Conservação impresso da Aspecto Estética Automotiva, na mão" width="760" height="1100" fetchpriority="high"></div>
+        <figcaption><b>Na prática</b><span>Manual impresso entregue na Aspecto</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="s2 gut" aria-labelledby="t2">
+  <div class="wrap">
+    <div class="s2-in revela">
+      <h2 class="titulo sub" id="t2">O cliente não percebe valor apenas no serviço que você executa, <em>mas em toda a experiência que você entrega.</em></h2>
+      <p class="lead">Uma entrega profissional é apenas um dos detalhes que diferenciam sua estética da concorrência.</p>
+      <p class="lead">Aprenda a construir um posicionamento estratégico, aumentar a percepção de valor dos seus serviços e fazer com que sua empresa seja reconhecida pela qualidade, e não apenas pelo preço.</p>
+      <p class="lead">Conheça o <strong class="curso">Curso de Posicionamento da Domínio</strong>, desenvolvido especialmente para empresários de estética automotiva.</p>
+      <a class="btn vai" id="checkout" href="https://pay.kiwify.com.br/Ld94sTN">Quero valorizar minha estética</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape gut">
+  <div class="wrap rod-in">
+    <a href="/" aria-label="Domínio, página inicial"><img src="/img/logo.webp" alt="Domínio" width="480" height="225" loading="lazy"></a>
+    <span>© <span id="ano">2026</span> Assessoria Domínio. Todos os direitos reservados.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var PAGINA = "manual_vitrificacao";
+  var CURSO = {produto: "pos", produto_nome: "Curso de Posicionamento"};
+  window.dataLayer = window.dataLayer || [];
+  function track(ev, data){ try { var o = {event: ev, pagina: PAGINA}; for (var k in data) o[k] = data[k]; window.dataLayer.push(o); } catch(e) {} }
+
+  // repassa UTMs e ids de clique da página pro checkout (a Kiwify lê utm_*, src e sck)
+  var checkout = document.getElementById("checkout");
+  try {
+    var params = new URLSearchParams(location.search), u = new URL(checkout.href), mudou = false;
+    params.forEach(function(v, k){
+      if (/^(utm_[a-z_]+|src|sck|fbclid|gclid|gbraid|wbraid|ttclid)$/i.test(k) && !u.searchParams.has(k)) { u.searchParams.set(k, v); mudou = true; }
+    });
+    if (mudou) checkout.href = u.toString();
+  } catch(e) {}
+
+  [].forEach.call(document.querySelectorAll(".baixar"), function(b){
+    b.addEventListener("click", function(){ track("download_material", {material: "manual_vitrificacao", formato: b.getAttribute("data-formato")}); });
+  });
+
+  // espera o GTM registrar o clique antes de sair da página (no máximo ~800 ms)
+  checkout.addEventListener("click", function(e){
+    var destino = checkout.href;
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) { track("clique_checkout", Object.assign({link_destino: destino}, CURSO)); return; }
+    e.preventDefault();
+    var foi = false;
+    function ir(){ if (foi) return; foi = true; location.href = destino; }
+    track("clique_checkout", Object.assign({link_destino: destino, eventCallback: ir, eventTimeout: 700}, CURSO));
+    setTimeout(ir, 800);
+  });
+
+  try { document.getElementById("ano").textContent = new Date().getFullYear(); } catch(e) {}
+
+  var alvos = document.querySelectorAll(".revela");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(x){ if (x.isIntersecting) { x.target.classList.add("on"); io.unobserve(x.target); } }); }, {rootMargin: "0px 0px -10% 0px"});
+    alvos.forEach(function(a){ io.observe(a); });
+  } else { alvos.forEach(function(a){ a.classList.add("on"); }); }
+})();
+</script>
+</body>
+</html>
