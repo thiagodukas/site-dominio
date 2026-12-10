@@ -1126,27 +1126,28 @@ var CORTE_SDR = 15000;
 var WHY_CURSO = "Pelo momento da sua estética hoje, o melhor primeiro passo é um curso focado. Quando a operação crescer, a mentoria é o próximo degrau.";
 function dorToCurso(d){ return d==="margem" ? "precificacao" : d==="comercial" ? "vendas" : d==="gestao" ? "gestao" : d==="posicionamento" ? "pos" : null; }
 function estimado(a){ return (a.momento==="operando" && a.carros && a.valor) ? MID.carros[a.carros] * MID.valor[a.valor] : null; }
+/* Regra do Thiago (dez/2026), a mesma pra quem opera e pra quem ainda não opera, por faixa de capital:
+   acima de R$15 mil → Plano de Ação (quem opera precisa também faturar ≥ R$15 mil; senão, Formação + Mesa)
+   R$5–15 mil → Formação + Mesa do Conselho
+   R$1.500–5 mil → Formação Gravada (quem opera e fatura ≥ R$15 mil vai pra Formação + Mesa)
+   até R$1.500 → curso pela dor ("não sei" → Gravada; lavagem barata → Lavação ou Vendas)
+   sem capital → Lavação que Dá Lucro */
 function recommend(a){
-  var cap = a.capital, est = estimado(a);
-  var capSdr = cap==="f1500_5000" || cap==="f5000_15000" || cap==="gt15000";
-  var capPlano = cap==="f5000_15000" || cap==="gt15000";
+  var cap = a.capital, est = estimado(a), op = a.momento==="operando", fatura = op && est >= CORTE_SDR;
   var porDor = [WHY_DOR[a.dor], WHY_CURSO];
   var porNec = [WHY_DOR[a.dor], WHY_NEED[a.necessidade]];
-  if (a.momento==="operando") {
-    if (capSdr && est >= CORTE_SDR) {
-      var plano = cap==="gt15000" || (capPlano && a.necessidade==="diagnostico");
-      return {key: plano ? "plano" : "mentoria", tier:"team", motivo:"faturamento e capital no perfil", why: porNec};
-    }
-    if (a.servico==="lavagem" && a.valor==="le100") {
-      if (a.carros!=="lt20" && a.carros!=="f20_50") return {key:"vendas", tier:"self", motivo:"lavagem com volume alto e ticket baixo", why:["Você já tem volume de carros. O que falta é transformar esse volume em vendas maiores, com upsell e atendimento.", WHY_CURSO]};
-      return {key:"lavacao", tier:"self", motivo:"lavagem com ticket baixo", why:["Sua estética vive de lavagem com ticket baixo. O primeiro passo é tirar mais lucro de cada carro que já entra.", WHY_CURSO]};
-    }
-    var c = dorToCurso(a.dor);
-    if (c) return {key:c, tier:"self", motivo:"curso pela dor", why:porDor};
-    return {key: cap==="nenhum" ? "lavacao" : "gravada", tier:"self", motivo:"não sabe por onde começar", why:porDor};
+  var novo = "Você vai investir numa estética e tem capital pra isso. Começar com o método certo evita os erros que custam caro no primeiro ano.";
+  if (cap==="gt15000" && (!op || fatura)) return {key:"plano", tier:"team", motivo:"capital acima de R$15 mil", why: op ? porNec : ["Você vai investir numa estética e tem capital pra isso. O Plano de Ação monta a operação com você pra dar lucro desde o primeiro mês.", WHY_NEED[a.necessidade]]};
+  if (cap==="gt15000" || cap==="f5000_15000" || (cap==="f1500_5000" && fatura)) return {key:"mentoria", tier:"team", motivo:"capital de R$5 mil ou mais, ou faturamento no perfil", why: op ? porNec : [novo, WHY_NEED[a.necessidade]]};
+  if (cap==="f1500_5000") return {key:"gravada", tier:"self", motivo:"capital de R$1.500 a R$5 mil", why: op ? [WHY_DOR[a.dor], "Com o capital que você tem hoje, o método completo em aulas gravadas é o passo que cabe e cobre todos os pilares. Quando a operação crescer, a mentoria é o próximo degrau."] : ["Antes de investir pesado, vale conhecer o método completo e entender como uma estética lucrativa funciona por dentro.", "Quando a sua operação estiver rodando, a mentoria é o próximo degrau."]};
+  if (cap==="nenhum") return {key:"lavacao", tier:"self", motivo:"sem capital disponível", why:["Sem capital pra investir agora, o melhor começo é o curso de entrada: aprender a tirar mais lucro de cada lavagem.", WHY_CURSO]};
+  if (op && a.servico==="lavagem" && a.valor==="le100") {
+    if (a.carros!=="lt20" && a.carros!=="f20_50") return {key:"vendas", tier:"self", motivo:"lavagem com volume alto e ticket baixo", why:["Você já tem volume de carros. O que falta é transformar esse volume em vendas maiores, com upsell e atendimento.", WHY_CURSO]};
+    return {key:"lavacao", tier:"self", motivo:"lavagem com ticket baixo", why:["Sua estética vive de lavagem com ticket baixo. O primeiro passo é tirar mais lucro de cada carro que já entra.", WHY_CURSO]};
   }
-  if (a.momento==="investidor" && capPlano) return {key:"plano", tier:"team", motivo:"investidor com capital", why:["Você vai investir numa estética e tem capital pra isso. O Plano de Ação monta a operação com você pra dar lucro desde o primeiro mês.", WHY_NEED[a.necessidade]]};
-  return {key: cap==="nenhum" ? "lavacao" : "gravada", tier:"self", motivo:"ainda sem estética rodando", why:["Antes de investir pesado, vale conhecer o método completo e entender como uma estética lucrativa funciona por dentro.", "Quando a sua operação estiver rodando, a mentoria é o próximo degrau."]};
+  var c = dorToCurso(a.dor);
+  if (c) return {key:c, tier:"self", motivo:"curso pela dor", why:porDor};
+  return {key:"gravada", tier:"self", motivo:"não sabe por onde começar", why:porDor};
 }
 function isOp(a){ return a.momento==="operando"; }
 var STEPS = [
