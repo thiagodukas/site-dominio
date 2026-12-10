@@ -117,6 +117,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero-txt{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .hero h1{width:100%;margin-bottom:26px}
 .hero .lead strong{color:var(--led);font-weight:600}
+.comeca{margin-top:26px;width:100%;max-width:520px;padding:18px 18px 16px;background:rgba(23,23,26,.72);border:1px solid var(--linha);border-top:3px solid var(--amarelo)}
+.comeca-tit{margin:0 0 14px;font-size:1rem;line-height:1.4;color:var(--nevoa)}
+.comeca-tit b{display:block;margin-top:2px;color:var(--led);font-size:1.12rem}
+.comeca .micro{display:block;margin-top:12px}
 .cta-linha{display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px;margin-top:24px}
 .nota{margin-top:28px;padding-left:16px;border-left:3px solid var(--amarelo);color:var(--nevoa);font-size:.94rem;line-height:1.5;max-width:58ch}
 .medalhao{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0}
@@ -484,7 +488,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <header class="topo gut">
   <div class="wrap topo-in">
     <a class="marca" href="#inicio" aria-label="Domínio, voltar ao início"><img src="img/logo.webp" alt="Domínio" width="480" height="225"></a>
-    <a class="btn sm" href="#diagnostico">Fazer meu diagnóstico</a>
+    <a class="btn sm" href="#diagnostico">Fazer meu diagnóstico grátis</a>
   </div>
 </header>
 
@@ -504,9 +508,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           <span class="lk am fit hm" data-max="104" aria-hidden="true">no fim do mês?</span>
         </h1>
         <p class="lead">Na maioria das estéticas o problema não é falta de cliente. <strong>É falta de estrutura:</strong> preço errado, dono preso no operacional e comercial no improviso.</p>
-        <div class="cta-linha">
-          <a class="btn" href="#diagnostico">Descobrir meu próximo passo</a>
-          <span class="micro">Diagnóstico gratuito · 8 perguntas · resultado na hora</span>
+        <div class="comeca" id="comeca">
+          <p class="comeca-tit">Comece seu diagnóstico grátis: <b>qual é o seu momento hoje?</b></p>
+          <div class="opcs">
+            <button type="button" class="opc" data-v="operando"><span class="letra" aria-hidden="true">A</span><span>Já tenho uma estética rodando</span></button>
+            <button type="button" class="opc" data-v="investidor"><span class="letra" aria-hidden="true">B</span><span>Estou decidindo entrar nesse mercado</span></button>
+            <button type="button" class="opc" data-v="aprender"><span class="letra" aria-hidden="true">C</span><span>Quero aprender antes de decidir</span></button>
+          </div>
+          <span class="micro">8 perguntas · resultado na hora · sem cadastro pra começar</span>
         </div>
         <p class="nota">Luana e Marciano resolveram isso dentro da própria operação, saíram de uma tenda e hoje vendem mais de R$1 milhão por ano com a Aspecto. Esse é o método que a Domínio ensina.</p>
       </div>
@@ -554,7 +563,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <div class="veredito" id="veredito" aria-live="polite">
         <div class="placar" aria-hidden="true"><i id="dor-n">0</i>/6</div>
         <p id="dor-msg">Toque nas situações que são a sua realidade hoje.</p>
-        <a class="btn" href="#diagnostico">Fazer meu diagnóstico</a>
+        <a class="btn" href="#diagnostico">Fazer meu diagnóstico grátis</a>
       </div>
     </div>
   </div>
@@ -694,7 +703,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <figure class="vaga"><img src="img/mesa.webp" alt="Encontro ao vivo da Mesa do Conselho, com mentorados em videochamada" loading="lazy" width="960" height="680"></figure>
     </div>
     <div class="prova-cta">
-      <a class="btn" href="#diagnostico">Quero o diagnóstico da minha estética</a>
+      <a class="btn" href="#diagnostico">Fazer meu diagnóstico grátis</a>
       <span class="micro">Gratuito · leva 2 minutos</span>
     </div>
   </div>
@@ -831,7 +840,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <span class="lk fit m am" data-max="170" aria-hidden="true">empresa.</span>
     </h2>
     <div class="final-cta">
-      <a class="btn" href="#diagnostico">Fazer meu diagnóstico gratuito</a>
+      <a class="btn" href="#diagnostico">Fazer meu diagnóstico grátis</a>
       <span>Leva 2 minutos pra descobrir por onde começar.</span>
     </div>
   </div>
@@ -942,7 +951,9 @@ if ("IntersectionObserver" in window && !reduz) {
 /* barra fixa do celular some quando o diagnóstico está na tela */
 var barra = $("barra");
 if ("IntersectionObserver" in window) {
-  new IntersectionObserver(function(es){ barra.classList.toggle("some", es[0].isIntersecting); }, {threshold: 0.12}).observe($("diagnostico"));
+  var naTelaAgora = {};
+  var obsBarra = new IntersectionObserver(function(es){ es.forEach(function(e){ naTelaAgora[e.target.id] = e.isIntersecting; }); barra.classList.toggle("some", !!(naTelaAgora.diagnostico || naTelaAgora.comeca)); }, {threshold: 0.12});
+  obsBarra.observe($("diagnostico")); if ($("comeca")) obsBarra.observe($("comeca"));
 }
 
 /* ---------- diagnóstico ---------- */
@@ -1286,6 +1297,18 @@ caixa.addEventListener("keydown", function(e){
   var qual = "ABCDEF".indexOf(tecla), bs = passos.querySelectorAll(".opc");
   if (qual > -1 && bs[qual]) { e.preventDefault(); bs[qual].click(); }
 });
+/* a 1ª pergunta também fica no topo: responder lá já avança o quiz */
+var comeca = $("comeca");
+if (comeca) {
+  var ops = comeca.querySelectorAll(".opc");
+  var marca = function(){ for (var x = 0; x < ops.length; x++) ops[x].setAttribute("aria-pressed", answers.momento === ops[x].getAttribute("data-v")); };
+  marca();
+  for (var o = 0; o < ops.length; o++) ops[o].onclick = function(){
+    answers.momento = this.getAttribute("data-v"); persist(); marca();
+    finished = false; currentId = "momento";
+    setTimeout(function(){ next(); caixa.scrollIntoView({behavior: reduz ? "auto" : "smooth", block: "start"}); }, 210);
+  };
+}
 render(false);
 })();
 </script>
