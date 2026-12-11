@@ -1213,8 +1213,39 @@ function next(){
 }
 function concluir(){
   finished = true;
-  try { var r = recommend(answers); track("diagnostico_concluido", {destino: r.tier==="team" ? "time_comercial" : "curso", produto: r.key, produto_nome: PRODUCTS[r.key].name}); if (r.tier==="team") track("lead_qualificado", {produto: r.key, produto_nome: PRODUCTS[r.key].name}); enviarFicha(r); try { if (window.fbq) fbq("track", "Lead", {content_name: PRODUCTS[r.key].name, content_category: r.tier==="team" ? "time_comercial" : "curso"}); } catch(e2) {} } catch(e) {}
+  try {
+    var r = recommend(answers), fid = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    var ev = {lead: "lead_" + fid, sql: r.tier==="team" ? "sql_" + fid : ""};
+    pixelDadosLead(fid);
+    track("diagnostico_concluido", {destino: r.tier==="team" ? "time_comercial" : "curso", produto: r.key, produto_nome: PRODUCTS[r.key].name, event_id: ev.lead});
+    if (r.tier==="team") track("lead_qualificado", {produto: r.key, produto_nome: PRODUCTS[r.key].name, event_id: ev.sql});
+    enviarFicha(r, fid, ev);
+    try { if (window.fbq) fbq("track", "Lead", {content_name: PRODUCTS[r.key].name, content_category: r.tier==="team" ? "time_comercial" : "curso"}, {eventID: ev.lead}); } catch(e2) {}
+  } catch(e) {}
   render(true);
+}
+
+/* ===== dados do lead pro Meta =====
+   Correspondência avançada: o pixel recebe WhatsApp e nome (ele mesmo criptografa antes de enviar).
+   Os mesmos event_id vão na ficha pro n8n, que manda Lead/FormSiteSQL pela API de Conversões; o Meta junta os dois e não conta em dobro.
+   Quem recusou os cookies não entra em nada disso. */
+var PIXEL_ID = "1016466684021044";
+function foneMeta(w){ var d = (w || "").replace(/\D/g, ""); if (d.length === 10 || d.length === 11) d = "55" + d; return d; }
+function nomeMeta(n){ var p = (n || "").trim().toLowerCase().split(/\s+/); return {fn: p[0] || "", ln: p.length > 1 ? p[p.length-1] : ""}; }
+function pixelDadosLead(fid){
+  if (window.__semRastreio || !window.fbq) return;
+  var nm = nomeMeta(answers.nome), u = {country: "br", external_id: fid};
+  var ph = foneMeta(answers.whatsapp); if (ph) u.ph = ph;
+  if (nm.fn) u.fn = nm.fn; if (nm.ln) u.ln = nm.ln;
+  try { fbq("init", PIXEL_ID, u); } catch(e) {}
+}
+function lerCookie(k){ var m = document.cookie.match(new RegExp("(?:^|; )" + k + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : ""; }
+function dadosMeta(fid, ev){
+  var fbc = lerCookie("_fbc");
+  if (!fbc && origem.fbclid) fbc = "fb.1." + Date.now() + "." + origem.fbclid;
+  return {consentiu: !window.__semRastreio, pixel_id: PIXEL_ID, event_id_lead: ev.lead, event_id_sql: ev.sql, external_id: fid,
+    fbp: lerCookie("_fbp"), fbc: fbc, event_time: Math.floor(Date.now()/1000), event_source_url: location.href.split("#")[0],
+    user_agent: navigator.userAgent, telefone_e164: foneMeta(answers.whatsapp), primeiro_nome: nomeMeta(answers.nome).fn, sobrenome: nomeMeta(answers.nome).ln};
 }
 
 /* ===== envio da ficha pro n8n =====
@@ -1244,10 +1275,11 @@ function postar(ficha){
     .then(function(res){ if (!res.ok) throw new Error("HTTP " + res.status); });
 }
 function guardar(ficha){ try { var f = JSON.parse(localStorage.getItem(FILA) || "[]"); f.push(ficha); localStorage.setItem(FILA, JSON.stringify(f.slice(-10))); } catch(e) {} }
-function enviarFicha(rec){
+function enviarFicha(rec, fid, ev){
   if (!N8N_WEBHOOK) return;
   var ficha = payload(rec);
-  ficha.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  ficha.id = fid;
+  ficha.meta = dadosMeta(fid, ev);
   ficha.data_hora = agoraLocal();
   ficha.produto_key = rec.key;
   ficha.lead.whatsapp_numeros = (ficha.lead.whatsapp || "").replace(/\D/g, "");
