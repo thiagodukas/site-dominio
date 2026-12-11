@@ -264,6 +264,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .degrau .pra{margin-top:6px;font-size:.92rem;color:var(--led)}
 .degrau .pra b{font-weight:600;color:var(--amarelo)}
 .cursos{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:10px}
+.escolhe{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 28px;margin-top:30px;padding:22px 24px;border:1px solid var(--linha);border-left:3px solid var(--amarelo);background:rgba(23,23,26,.6)}
+.escolhe p{margin:0;max-width:52ch;color:var(--nevoa)}
+.escolhe p b{display:block;color:var(--led);font-size:1.1rem}
+.cursos span{display:block;padding:6px 12px;border:1px solid var(--linha);font-size:.86rem;color:var(--led)}
 .cursos a{display:block;padding:6px 12px;border:1px solid var(--linha);font-size:.86rem;color:var(--led);text-decoration:none;transition:border-color .15s,color .15s}
 @media (hover:hover){.cursos a:hover{border-color:var(--amarelo);color:var(--amarelo)}}
 .selo{display:inline-block;margin-left:10px;padding:3px 9px 2px;background:var(--carbono);color:var(--amarelo);font-family:var(--f-mono);font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;vertical-align:1px}
@@ -705,7 +709,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="cab">
       <p class="olho">Os caminhos da Domínio</p>
       <h2 class="titulo">Um caminho pra <em>cada momento</em> do seu negócio</h2>
-      <p class="lead">Você não precisa começar pelo mais caro. Precisa começar pelo certo. Se ficar na dúvida, o diagnóstico logo abaixo indica qual é o seu.</p>
+      <p class="lead">Você não precisa começar pelo mais caro. Precisa começar pelo certo. Você não escolhe sozinho: o diagnóstico logo abaixo indica qual é o seu.</p>
     </div>
     <div class="escada">
       <div class="degrau">
@@ -716,7 +720,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           <p>Aprenda a ter mais lucro nas suas lavagens, aumentando o ticket médio e ficando atento a oportunidades que estão todos os dias na sua estética e você não vê.</p>
           <p class="pra">Pra <b>quem está começando ou quer testar o método antes de investir mais</b></p>
         </div>
-        <a class="btn linha" target="_blank" rel="noopener" href="https://chk.eduzz.com/39ZRJZ8DWE">Quero esse curso</a>
       </div>
       <div class="degrau">
         <svg class="coroa n2" viewBox="0 0 476 270" aria-hidden="true"><use href="#coroa"/></svg>
@@ -724,7 +727,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           <span class="etapa">Etapa 2 · Dor específica</span>
           <h3>Cursos avulsos</h3>
           <p>Curso Focado. Qual desses problemas você acha que trava a sua operação?</p>
-          <ul class="cursos"><li><a target="_blank" rel="noopener" href="https://pay.kiwify.com.br/pNGdkfZ">Precificação &nearr;</a></li><li><a target="_blank" rel="noopener" href="https://pay.kiwify.com.br/ENUY43M">Vendas e Canais de Aquisição &nearr;</a></li><li><a target="_blank" rel="noopener" href="https://pay.kiwify.com.br/Q0XIQy5">Gestão de Estética Automotiva &nearr;</a></li><li><a target="_blank" rel="noopener" href="https://pay.kiwify.com.br/Ld94sTN">Posicionamento &nearr;</a></li></ul>
+          <ul class="cursos"><li><span>Precificação</span></li><li><span>Vendas e Canais de Aquisição</span></li><li><span>Gestão de Estética Automotiva</span></li><li><span>Posicionamento</span></li></ul>
         </div>
       </div>
       <div class="degrau">
@@ -735,7 +738,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           <p>A metodologia completa da Luana e do Marciano, que os fez faturar mais de 1 milhão no ano, disponibilizada em aulas gravadas para você assistir e aplicar na sua estética.</p>
           <p class="pra">Pra <b>quem quer o caminho inteiro e consegue aplicar sozinho</b></p>
         </div>
-        <a class="btn linha" target="_blank" rel="noopener" href="https://pay.kiwify.com.br/F1B1kPb">Quero esse curso</a>
       </div>
       <div class="degrau forte">
         <svg class="coroa n4" viewBox="0 0 476 270" aria-hidden="true"><use href="#coroa"/></svg>
@@ -745,7 +747,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           <p>O método completo mais 4 encontros ao vivo por mês com Luana, Marciano e Thiago pra resolver as dúvidas da sua operação e destravar de vez seu faturamento.</p>
           <p class="pra">Pra <b>quem já tem a estética rodando e quer implementar com acompanhamento</b></p>
         </div>
-        <a class="btn preto" href="#diagnostico">Ver se é o meu momento</a>
       </div>
       <div class="degrau">
         <svg class="coroa n5" viewBox="0 0 476 270" aria-hidden="true"><use href="#coroa"/></svg>
@@ -755,8 +756,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           <p>Diagnóstico 1:1 personalizado para o seu negócio. Se você vai investir em uma estrutura do zero e deseja ter um acompanhamento de perto da Luana e do Marciano, aplicando estratégias para ter lucro desde o primeiro mês, ou se você já está há anos no mercado, sente que sua operação está travada e quer um plano de ação, esse é o melhor caminho.</p>
           <p class="pra">Pra <b>estéticas maiores ou investidores que precisam de um plano sob medida</b></p>
         </div>
-        <a class="btn linha" href="#diagnostico">Ver se é o meu momento</a>
       </div>
+    </div>
+    <div class="escolhe">
+      <p><b>Qual desses é o seu?</b> Responda 8 perguntas e veja na hora o caminho certo pro momento da sua estética.</p>
+      <a class="btn" href="#diagnostico">Fazer meu diagnóstico grátis</a>
     </div>
   </div>
 </section>
@@ -1189,9 +1193,54 @@ function next(){
 }
 function concluir(){
   finished = true;
-  try { var r = recommend(answers); track("diagnostico_concluido", {destino: r.tier==="team" ? "time_comercial" : "curso", produto: r.key, produto_nome: PRODUCTS[r.key].name}); if (r.tier==="team") track("lead_qualificado", {produto: r.key, produto_nome: PRODUCTS[r.key].name}); } catch(e) {}
+  try { var r = recommend(answers); track("diagnostico_concluido", {destino: r.tier==="team" ? "time_comercial" : "curso", produto: r.key, produto_nome: PRODUCTS[r.key].name}); if (r.tier==="team") track("lead_qualificado", {produto: r.key, produto_nome: PRODUCTS[r.key].name}); enviarFicha(r); } catch(e) {}
   render(true);
 }
+
+/* ===== envio da ficha pro n8n =====
+   Toda ficha concluída vai pro webhook (time e curso). O campo "destino" diz se é time_comercial ou autoatendimento:
+   o n8n grava todas na planilha e só avisa o grupo do time quando for time_comercial.
+   Se o envio falhar, a ficha fica guardada neste navegador e é reenviada na próxima visita.
+   Com N8N_WEBHOOK vazio, nada é enviado. */
+var N8N_WEBHOOK = "";
+var FILA = "dominio-fichas-pendentes";
+var origem = (function(){
+  var o = {};
+  try { o = JSON.parse(sessionStorage.getItem("dominio-origem") || "null") || {}; } catch(e) {}
+  if (!o.pagina_entrada) {
+    var q = new URLSearchParams(location.search);
+    ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"].forEach(function(k){ if (q.get(k)) o[k] = q.get(k); });
+    o.referrer = document.referrer || ""; o.pagina_entrada = location.href.split("#")[0];
+    try { sessionStorage.setItem("dominio-origem", JSON.stringify(o)); } catch(e) {}
+  }
+  return o;
+})();
+function agoraLocal(){
+  var d = new Date(), z = -d.getTimezoneOffset(), p = function(n){ return (n < 10 ? "0" : "") + n; };
+  return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds()) + (z >= 0 ? "+" : "-") + p(Math.floor(Math.abs(z)/60)) + ":" + p(Math.abs(z)%60);
+}
+function postar(ficha){
+  return fetch(N8N_WEBHOOK, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(ficha), keepalive:true})
+    .then(function(res){ if (!res.ok) throw new Error("HTTP " + res.status); });
+}
+function guardar(ficha){ try { var f = JSON.parse(localStorage.getItem(FILA) || "[]"); f.push(ficha); localStorage.setItem(FILA, JSON.stringify(f.slice(-10))); } catch(e) {} }
+function enviarFicha(rec){
+  if (!N8N_WEBHOOK) return;
+  var ficha = payload(rec);
+  ficha.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  ficha.data_hora = agoraLocal();
+  ficha.produto_key = rec.key;
+  ficha.lead.whatsapp_numeros = (ficha.lead.whatsapp || "").replace(/\D/g, "");
+  ficha.origem = origem;
+  postar(ficha).catch(function(){ guardar(ficha); });
+}
+(function reenviarPendentes(){
+  if (!N8N_WEBHOOK) return;
+  var f; try { f = JSON.parse(localStorage.getItem(FILA) || "[]"); } catch(e) { return; }
+  if (!f.length) return;
+  try { localStorage.removeItem(FILA); } catch(e) {}
+  f.forEach(function(ficha){ ficha.reenvio = true; postar(ficha).catch(function(){ guardar(ficha); }); });
+})();
 passos.addEventListener("click", function(e){ var a = e.target.closest && e.target.closest("a.btn.largo"); if (!a || !finished) return; try { var r = recommend(answers); track("clique_checkout", {produto: r.key, produto_nome: PRODUCTS[r.key].name, link_destino: a.href}); } catch(err) {} });
 function prev(){ var v = visible(), i = idxOf(currentId); if (i > 0) { currentId = v[i-1].id; render(true); } }
 function ticket(){ return (isOp(answers) && answers.carros && answers.valor) ? MID.carros[answers.carros] * MID.valor[answers.valor] : null; }
