@@ -1147,6 +1147,7 @@ function vitrine(key){
   return h;
 }
 var CORTE_SDR = 15000;
+var CORTE_GRAVADA_TIME = 25000; /* operando com faturamento estimado acima disso e capital até R$1.500 (ou nenhum): Formação Gravada, mas o time liga pra entender o capital */
 var WHY_CURSO = "Pelo momento da sua estética hoje, o melhor primeiro passo é um curso focado. Quando a operação crescer, a mentoria é o próximo degrau.";
 function dorToCurso(d){ return d==="margem" ? "precificacao" : d==="comercial" ? "vendas" : d==="gestao" ? "gestao" : d==="posicionamento" ? "pos" : null; }
 function estimado(a){ return (a.momento==="operando" && a.carros && a.valor) ? MID.carros[a.carros] * MID.valor[a.valor] : null; }
@@ -1164,6 +1165,7 @@ function recommend(a){
   if (cap==="gt15000" && (!op || fatura)) return {key:"plano", tier:"team", motivo:"capital acima de R$15 mil", why: op ? porNec : ["Você vai investir numa estética e tem capital pra isso. O Plano de Ação monta a operação com você pra dar lucro desde o primeiro mês.", WHY_NEED[a.necessidade]]};
   if (cap==="gt15000" || cap==="f5000_15000" || (cap==="f1500_5000" && fatura)) return {key:"mentoria", tier:"team", motivo:"capital de R$5 mil ou mais, ou faturamento no perfil", why: op ? porNec : [novo, WHY_NEED[a.necessidade]]};
   if (cap==="f1500_5000") return {key:"gravada", tier:"self", motivo:"capital de R$1.500 a R$5 mil", why: op ? [WHY_DOR[a.dor], "Com o capital que você tem hoje, o método completo em aulas gravadas é o passo que cabe e cobre todos os pilares. Quando a operação crescer, a mentoria é o próximo degrau."] : ["Antes de investir pesado, vale conhecer o método completo e entender como uma estética lucrativa funciona por dentro.", "Quando a sua operação estiver rodando, a mentoria é o próximo degrau."]};
+  if (op && est > CORTE_GRAVADA_TIME && (cap==="le1500" || cap==="nenhum")) return {key:"gravada", tier:"team", motivo:"faturamento estimado acima de R$25 mil com capital baixo", why:[WHY_DOR[a.dor], "Sua estética já fatura bem, então o próximo passo é o método completo da Formação. Nosso time vai conversar com você pra montar o melhor caminho pro seu momento."]};
   if (cap==="nenhum") return {key:"lavacao", tier:"self", motivo:"sem capital disponível", why:["Sem capital pra investir agora, o melhor começo é o curso de entrada: aprender a tirar mais lucro de cada lavagem.", WHY_CURSO]};
   if (op && a.servico==="lavagem" && a.valor==="le100") {
     if (a.carros!=="lt20" && a.carros!=="f20_50") return {key:"vendas", tier:"self", motivo:"lavagem com volume alto e ticket baixo", why:["Você já tem volume de carros. O que falta é transformar esse volume em vendas maiores, com upsell e atendimento.", WHY_CURSO]};
