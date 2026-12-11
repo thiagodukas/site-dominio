@@ -1295,7 +1295,10 @@ function enviarFicha(rec, fid, ev){
   try { localStorage.removeItem(FILA); } catch(e) {}
   f.forEach(function(ficha){ ficha.reenvio = true; postar(ficha).catch(function(){ guardar(ficha); }); });
 })();
-passos.addEventListener("click", function(e){ var a = e.target.closest && e.target.closest("a.btn.largo"); if (!a || !finished) return; try { var r = recommend(answers); track("clique_checkout", {produto: r.key, produto_nome: PRODUCTS[r.key].name, link_destino: a.href}); } catch(err) {} });
+passos.addEventListener("click", function(e){ var a = e.target.closest && e.target.closest("a.btn.largo"); if (!a || !finished) return; try { var r = recommend(answers); track("clique_checkout", {produto: r.key, produto_nome: PRODUCTS[r.key].name, link_destino: a.href});
+    /* Meta: clique pro checkout = InitiateCheckout; clique pra página de venda externa (ex.: Lavação) = ViewContent */
+    try { if (window.fbq) fbq("track", a.href === PAGINA[r.key] ? "ViewContent" : "InitiateCheckout", {content_name: PRODUCTS[r.key].name, content_category: "diagnostico"}); } catch(e2) {}
+  } catch(err) {} });
 function prev(){ var v = visible(), i = idxOf(currentId); if (i > 0) { currentId = v[i-1].id; render(true); } }
 function ticket(){ return (isOp(answers) && answers.carros && answers.valor) ? MID.carros[answers.carros] * MID.valor[answers.valor] : null; }
 function payload(rec){
