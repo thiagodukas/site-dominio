@@ -1208,9 +1208,9 @@ function track(ev, data){ try { var o = {event: ev}; for (var k in data) o[k] = 
 var iniciou = false;
 function next(){
   var v = visible(), i = idxOf(currentId);
-  if (!iniciou) { iniciou = true; track("diagnostico_inicio", {}); }
+  if (!iniciou) { iniciou = true; track("diagnostico_inicio", {}); try { if (window.fbq) fbq("trackCustom", "DiagnosticoInicio"); } catch(e) {} }
   track("diagnostico_etapa", {etapa: currentId, etapa_numero: i + 1, etapa_total: v.length});
-  if (i+1 < v.length) { currentId = v[i+1].id; } else { concluir(); return; }
+  if (i+1 < v.length) { currentId = v[i+1].id; if (v[i+1].type === "contact") { try { if (window.fbq) fbq("trackCustom", "DiagnosticoContato"); } catch(e) {} } } else { concluir(); return; }
   render(true);
 }
 function concluir(){
